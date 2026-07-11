@@ -14,7 +14,6 @@ def register():
     email = data.get('email')
     password = data.get('password')
     requested_role_str = data.get('role', 'client')  # Отримуємо роль з фронту
-    print("!!! ДАНІ З ФРОНТЕНДУ:", data)
     secret_key = data.get('secret_key')  # Ключ для адміна
 
     if not email or not password:
@@ -56,12 +55,17 @@ def register():
             new_client = Client(user_id=new_user.id)
             db.session.add(new_client)
         elif final_role == UserRole.trainer:
-            new_trainer = Trainer(user_id=new_user.id)
+            # Передаємо базові значення, щоб задовольнити суворі правила старої таблиці бази даних
+            new_trainer = Trainer(
+                user_id=new_user.id,
+                specialization="Загальна спеціалізація",
+                experience_years=0,
+                hourly_rate=0.00
+            )
             db.session.add(new_trainer)
 
         db.session.commit()
         return jsonify({"message": "Реєстрація успішна", "role": final_role.value}), 201
-
     except Exception as e:
         db.session.rollback()
         return jsonify({"error": f"Помилка сервера при реєстрації: {str(e)}"}), 500

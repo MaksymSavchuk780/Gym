@@ -48,7 +48,8 @@ export default function Register() {
       await api.post('/auth/register', {
         email: data.email,
         password: data.password,
-        role: data.role
+        role: data.role,
+        secret_key: data.secretKey // <--- ДОДАЛИ ОСЬ ЦЕЙ РЯДОК!
       });
 
       setApiSuccess('Акаунт успішно створено! Тепер ви можете увійти.');
