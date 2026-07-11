@@ -1,0 +1,105 @@
+import React, { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { api } from '../api/axios';
+import { useAuth } from '../context/AuthContext';
+
+const loginSchema = z.object({
+  email: z.string().min(1, "Це поле є обов'язковим").email("Некоректний формат email"),
+  password: z.string().min(8, "Пароль має містити щонайменше 8 символів"),
+});
+
+export default function Login() {
+  const [apiError, setApiError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const { login } = useAuth();
+
+  const { register, handleSubmit, formState: { errors } } = useForm({
+    resolver: zodResolver(loginSchema),
+  });
+
+  const onSubmit = async (data) => {
+    setApiError('');
+    setLoading(true);
+    try {
+      // Запит до Flask API
+      const response = await api.post('/auth/login', {
+        email: data.email,
+        password: data.password
+      });
+
+      const { access_token, refresh_token, user } = response.data;
+      
+      // Записуємо дані користувача та токени в контекст
+      login(user, access_token, refresh_token);
+
+      // Чистий перехід за допомогою прямого оновлення локації
+      if (user.role === 'admin' || user.role === 'manager') {
+        window.location.href = '/admin';
+      } else if (user.role === 'trainer') {
+        window.location.href = '/trainer';
+      } else {
+        window.location.href = '/client';
+      }
+    } catch (error) {
+      const errorMsg = error.response?.data?.error || 'Помилка з\'єднання з сервером';
+      setApiError(errorMsg);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-xl p-8 shadow-2xl text-white">
+      <div className="text-center mb-8">
+        <h2 className="text-3xl font-black tracking-tight uppercase text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-green-500">
+          PowerGym CRM
+        </h2>
+        <p className="text-zinc-400 text-sm mt-2">Вхід у систему управління залом</p>
+      </div>
+
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        {apiError && (
+          <div className="bg-red-500/10 border border-red-500/30 text-red-400 text-xs rounded p-3 text-center">
+            {apiError}
+          </div>
+        )}
+
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Email адреса</label>
+          <input
+            type="email"
+            {...register('email')}
+            placeholder="sportsman@gym.com"
+            className="w-full bg-zinc-950 border border-zinc-800 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500 transition-colors"
+          />
+          {errors.email && <p className="text-red-400 text-xs mt-1.5">{errors.email.message}</p>}
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Пароль</label>
+          <input
+            type="password"
+            {...register('password')}
+            placeholder="••••••••"
+            className="w-full bg-zinc-950 border border-zinc-800 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500 transition-colors"
+          />
+          {errors.password && <p className="text-red-400 text-xs mt-1.5">{errors.password.message}</p>}
+        </div>
+        <div className="text-center mt-4">
+        <a href="/register" className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors">
+             Немає акаунта? Зареєструватися
+         </a>
+        </div>
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-zinc-950 font-bold uppercase tracking-wide text-sm py-3 rounded transition-colors shadow-lg shadow-emerald-500/10 mt-2"
+        >
+          {loading ? 'Перевірка...' : 'Увійти в кабінет'}
+        </button>
+      </form>
+    </div>
+  );
+}
