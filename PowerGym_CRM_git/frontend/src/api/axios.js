@@ -7,37 +7,96 @@ export const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 });
 
-export const setupInterceptors = (getAccessToken, getRefreshToken, setTokens, logout) => {
-  api.interceptors.request.use(
-    (config) => {
-      const token = getAccessToken();
-      if (token) config.headers.Authorization = `Bearer ${token}`;
-      return config;
-    },
-    (error) => Promise.reject(error)
-  );
+let refreshPromise = null;
+let onTokensUpdated = null;
+let onAuthFailure = null;
 
-  api.interceptors.response.use(
-    (response) => response,
-    async (error) => {
-      const originalRequest = error.config;
-      if (error.response?.status === 401 && !originalRequest._retry) {
-        originalRequest._retry = true;
-        try {
-          const refresh_token = getRefreshToken();
-          const response = await axios.post(`${API_URL}/auth/refresh`, {}, {
-            headers: { Authorization: `Bearer ${refresh_token}` }
-          });
-          const { access_token } = response.data;
-          setTokens(access_token, refresh_token);
-          originalRequest.headers.Authorization = `Bearer ${access_token}`;
-          return api(originalRequest);
-        } catch (refreshError) {
-          logout();
-          return Promise.reject(refreshError);
-        }
-      }
-      return Promise.reject(error);
-    }
-  );
+export const setupInterceptors = (_getAccess, _getRefresh, setTokensCb, logoutCb) => {
+  onTokensUpdated = setTokensCb;
+  onAuthFailure = logoutCb;
 };
+
+api.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem('pg_access');
+    if (token) {
+      config.headers = config.headers || {};
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
+const isProtectedPath = () => {
+  const p = window.location.pathname;
+  return p.startsWith('/admin') || p.startsWith('/trainer') || p.startsWith('/client');
+};
+
+const clearAuthAndRedirect = () => {
+  localStorage.removeItem('pg_user');
+  localStorage.removeItem('pg_access');
+  localStorage.removeItem('pg_refresh');
+  const shouldRedirect = isProtectedPath();
+  if (onAuthFailure) {
+    onAuthFailure(shouldRedirect);
+  } else if (shouldRedirect) {
+    window.location.href = '/login';
+  }
+};
+
+api.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const originalRequest = error.config;
+    const status = error.response?.status;
+    const reqUrl = originalRequest?.url || '';
+
+    const isAuthEndpoint =
+      reqUrl.includes('/auth/login') ||
+      reqUrl.includes('/auth/register') ||
+      reqUrl.includes('/auth/refresh') ||
+      reqUrl.includes('/auth/logout');
+
+    if (status === 401 && originalRequest && !originalRequest._retry && !isAuthEndpoint) {
+      const refreshToken = localStorage.getItem('pg_refresh');
+      if (!refreshToken) {
+        clearAuthAndRedirect();
+        return Promise.reject(error);
+      }
+
+      originalRequest._retry = true;
+      try {
+        if (!refreshPromise) {
+          refreshPromise = axios
+            .post(
+              `${API_URL}/auth/refresh`,
+              {},
+              { headers: { Authorization: `Bearer ${refreshToken}` } }
+            )
+            .then((res) => {
+              const newAccessToken = res.data.access_token;
+              localStorage.setItem('pg_access', newAccessToken);
+              if (onTokensUpdated) {
+                onTokensUpdated(newAccessToken, refreshToken);
+              }
+              return newAccessToken;
+            })
+            .finally(() => {
+              refreshPromise = null;
+            });
+        }
+
+        const newAccessToken = await refreshPromise;
+        originalRequest.headers = originalRequest.headers || {};
+        originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+        return api(originalRequest);
+      } catch (refreshError) {
+        clearAuthAndRedirect();
+        return Promise.reject(refreshError);
+      }
+    }
+
+    return Promise.reject(error);
+  }
+);
