@@ -75,7 +75,7 @@ export default function AdminReception() {
             className={`text-xs rounded-lg p-3 border ${
               msg.type === 'error'
                 ? 'bg-red-500/10 border-red-500/30 text-red-400'
-                : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+                : 'bg-emerald-500/10 border-emerald-500/30 text-[#00E676]'
             }`}
           >
             {msg.text}
@@ -85,7 +85,7 @@ export default function AdminReception() {
         {/* Check-in form */}
         <form
           onSubmit={handleCheckIn}
-          className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 flex flex-col sm:flex-row gap-4 items-end"
+          className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 flex flex-col sm:flex-row gap-4 items-end"
         >
           <div className="flex-1 w-full">
             <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
@@ -94,7 +94,7 @@ export default function AdminReception() {
             <select
               value={selectedClientId}
               onChange={(e) => setSelectedClientId(e.target.value)}
-              className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-emerald-500"
+              className="w-full bg-[#070B08] border border-emerald-950 rounded-lg px-4 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-emerald-500"
             >
               <option value="">Оберіть клієнта...</option>
               {clients.map((c) => (
@@ -108,7 +108,7 @@ export default function AdminReception() {
           <button
             type="submit"
             disabled={!selectedClientId}
-            className="bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-zinc-950 font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-lg shrink-0"
+            className="bg-[#00E676] hover:bg-emerald-400 disabled:opacity-50 text-zinc-950 font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-lg shrink-0"
           >
             Зафіксувати вхід
           </button>
@@ -116,8 +116,8 @@ export default function AdminReception() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Currently in gym */}
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-emerald-400">
+          <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#00E676]">
               Зараз у залі ({openVisits.length})
             </h3>
             {openVisits.length === 0 ? (
@@ -127,7 +127,7 @@ export default function AdminReception() {
                 {openVisits.map((v) => (
                   <div
                     key={v.id}
-                    className="bg-zinc-950 border border-zinc-800 rounded-lg px-4 py-3 flex items-center justify-between gap-3"
+                    className="bg-[#070B08] border border-emerald-950 rounded-lg px-4 py-3 flex items-center justify-between gap-3"
                   >
                     <div>
                       <div className="text-sm font-semibold">{v.client_name}</div>
@@ -148,7 +148,7 @@ export default function AdminReception() {
           </div>
 
           {/* Recent closed visits */}
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4">
+          <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4">
             <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300">
               Останні завершені візити
             </h3>
@@ -159,7 +159,7 @@ export default function AdminReception() {
                 {closedVisits.slice(0, 10).map((v) => (
                   <div
                     key={v.id}
-                    className="bg-zinc-950 border border-zinc-800 rounded-lg px-4 py-2.5 flex justify-between text-xs"
+                    className="bg-[#070B08] border border-emerald-950 rounded-lg px-4 py-2.5 flex justify-between text-xs"
                   >
                     <span className="font-medium text-zinc-200">{v.client_name}</span>
                     <span className="text-zinc-500">
@@ -175,7 +175,7 @@ export default function AdminReception() {
         </div>
 
         {/* Bookings Attendance Table */}
-        <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4">
+        <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4">
           <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300">
             Бронювання на заняття
           </h3>
@@ -185,7 +185,7 @@ export default function AdminReception() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-zinc-800 text-zinc-400 uppercase">
+                  <tr className="border-b border-emerald-950 text-zinc-400 uppercase">
                     <th className="py-3 pr-4">Клієнт</th>
                     <th className="py-3 pr-4">Заняття</th>
                     <th className="py-3 pr-4">Дата / Час</th>
@@ -195,7 +195,7 @@ export default function AdminReception() {
                 </thead>
                 <tbody>
                   {bookings.map((b) => (
-                    <tr key={b.id} className="border-b border-zinc-800/60">
+                    <tr key={b.id} className="border-b border-emerald-950/60">
                       <td className="py-3 pr-4 font-medium">{b.client_name}</td>
                       <td className="py-3 pr-4 text-zinc-300">{b.title}</td>
                       <td className="py-3 pr-4 text-zinc-400">
@@ -209,7 +209,7 @@ export default function AdminReception() {
                       <td className="py-3 flex flex-wrap gap-1.5">
                         <button
                           onClick={() => handleBookingStatus(b.id, 'attended')}
-                          className="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25"
+                          className="px-2.5 py-1 rounded bg-emerald-500/15 text-[#00E676] hover:bg-emerald-500/25"
                         >
                           Відвідав
                         </button>

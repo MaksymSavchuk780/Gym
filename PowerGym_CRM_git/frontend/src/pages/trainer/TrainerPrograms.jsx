@@ -141,7 +141,7 @@ export default function TrainerPrograms() {
             className={`text-xs rounded-lg p-3 border ${
               msg.type === 'error'
                 ? 'bg-red-500/10 border-red-500/30 text-red-400'
-                : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+                : 'bg-emerald-500/10 border-emerald-500/30 text-[#00E676]'
             }`}
           >
             {msg.text}
@@ -152,9 +152,9 @@ export default function TrainerPrograms() {
           {/* Create Program */}
           <form
             onSubmit={handleCreateProgram}
-            className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4"
+            className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4"
           >
-            <h3 className="text-sm font-bold uppercase tracking-wider text-emerald-400">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#00E676]">
               Конструктор програми тренувань
             </h3>
             <input
@@ -162,13 +162,13 @@ export default function TrainerPrograms() {
               placeholder="Назва програми *"
               value={progForm.name}
               onChange={(e) => setProgForm({ ...progForm, name: e.target.value })}
-              className="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+              className="w-full bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
             />
             <div className="grid grid-cols-3 gap-2">
               <select
                 value={progForm.goal}
                 onChange={(e) => setProgForm({ ...progForm, goal: e.target.value })}
-                className="bg-zinc-950 border border-zinc-800 rounded px-2 py-2 text-xs text-zinc-200"
+                className="bg-[#070B08] border border-emerald-950 rounded px-2 py-2 text-xs text-zinc-200"
               >
                 <option value="muscle_gain">Набір маси</option>
                 <option value="weight_loss">Схуднення</option>
@@ -179,7 +179,7 @@ export default function TrainerPrograms() {
               <select
                 value={progForm.difficulty_level}
                 onChange={(e) => setProgForm({ ...progForm, difficulty_level: e.target.value })}
-                className="bg-zinc-950 border border-zinc-800 rounded px-2 py-2 text-xs text-zinc-200"
+                className="bg-[#070B08] border border-emerald-950 rounded px-2 py-2 text-xs text-zinc-200"
               >
                 <option value="beginner">Початківець</option>
                 <option value="intermediate">Середній</option>
@@ -191,17 +191,17 @@ export default function TrainerPrograms() {
                 placeholder="Тижнів"
                 value={progForm.duration_weeks}
                 onChange={(e) => setProgForm({ ...progForm, duration_weeks: e.target.value })}
-                className="bg-zinc-950 border border-zinc-800 rounded px-2 py-2 text-xs"
+                className="bg-[#070B08] border border-emerald-950 rounded px-2 py-2 text-xs"
               />
             </div>
 
-            <div className="bg-zinc-950 border border-zinc-800 rounded-lg p-3 space-y-2">
+            <div className="bg-[#070B08] border border-emerald-950 rounded-lg p-3 space-y-2">
               <div className="text-[11px] uppercase text-zinc-400">Додати вправу до програми</div>
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                 <select
                   value={newStep.exercise_id}
                   onChange={(e) => setNewStep({ ...newStep, exercise_id: e.target.value })}
-                  className="col-span-2 bg-zinc-900 border border-zinc-800 rounded px-2 py-1.5 text-xs text-zinc-200"
+                  className="col-span-2 bg-[#0C130E] border border-emerald-950 rounded px-2 py-1.5 text-xs text-zinc-200"
                 >
                   <option value="">Вправа...</option>
                   {exercises.map((ex) => (
@@ -216,7 +216,7 @@ export default function TrainerPrograms() {
                   placeholder="День"
                   value={newStep.day_number}
                   onChange={(e) => setNewStep({ ...newStep, day_number: e.target.value })}
-                  className="bg-zinc-900 border border-zinc-800 rounded px-2 py-1.5 text-xs"
+                  className="bg-[#0C130E] border border-emerald-950 rounded px-2 py-1.5 text-xs"
                 />
                 <input
                   type="number"
@@ -224,7 +224,7 @@ export default function TrainerPrograms() {
                   placeholder="Підходи"
                   value={newStep.sets}
                   onChange={(e) => setNewStep({ ...newStep, sets: e.target.value })}
-                  className="bg-zinc-900 border border-zinc-800 rounded px-2 py-1.5 text-xs"
+                  className="bg-[#0C130E] border border-emerald-950 rounded px-2 py-1.5 text-xs"
                 />
                 <button
                   type="button"
@@ -261,7 +261,7 @@ export default function TrainerPrograms() {
 
             <button
               type="submit"
-              className="w-full bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-bold text-xs uppercase py-2.5 rounded-lg"
+              className="w-full bg-[#00E676] hover:bg-emerald-400 text-zinc-950 font-bold text-xs uppercase py-2.5 rounded-lg"
             >
               Зберегти програму
             </button>
@@ -270,7 +270,7 @@ export default function TrainerPrograms() {
           {/* Create Exercise */}
           <form
             onSubmit={handleCreateExercise}
-            className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4"
+            className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4"
           >
             <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-200">
               Додати вправу до бібліотеки
@@ -280,19 +280,19 @@ export default function TrainerPrograms() {
               placeholder="Назва вправи *"
               value={exForm.name}
               onChange={(e) => setExForm({ ...exForm, name: e.target.value })}
-              className="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+              className="w-full bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
             />
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <input
                 placeholder="Група м'язів"
                 value={exForm.muscle_group}
                 onChange={(e) => setExForm({ ...exForm, muscle_group: e.target.value })}
-                className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+                className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
               />
               <select
                 value={exForm.difficulty}
                 onChange={(e) => setExForm({ ...exForm, difficulty: e.target.value })}
-                className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm text-zinc-200"
+                className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm text-zinc-200"
               >
                 <option value="beginner">beginner</option>
                 <option value="intermediate">intermediate</option>
@@ -301,7 +301,7 @@ export default function TrainerPrograms() {
               <select
                 value={exForm.equipment_id}
                 onChange={(e) => setExForm({ ...exForm, equipment_id: e.target.value })}
-                className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm text-zinc-200"
+                className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm text-zinc-200"
               >
                 <option value="">Без обладнання</option>
                 {equipment.map((eq) => (
@@ -316,7 +316,7 @@ export default function TrainerPrograms() {
               placeholder="Опис техніки"
               value={exForm.description}
               onChange={(e) => setExForm({ ...exForm, description: e.target.value })}
-              className="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+              className="w-full bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
             />
             <button
               type="submit"
@@ -328,13 +328,13 @@ export default function TrainerPrograms() {
         </div>
 
         {/* Programs List */}
-        <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4">
+        <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4">
           <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300">
             Програми тренувань ({programs.length})
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {programs.map((p) => (
-              <div key={p.id} className="bg-zinc-950 border border-zinc-800 rounded-lg p-4 space-y-2">
+              <div key={p.id} className="bg-[#070B08] border border-emerald-950 rounded-lg p-4 space-y-2">
                 <div className="flex justify-between items-start gap-2">
                   <div>
                     <div className="font-bold text-sm">{p.name}</div>
@@ -351,7 +351,7 @@ export default function TrainerPrograms() {
                 </div>
                 {p.days?.map((d) => (
                   <div key={d.day_number} className="text-xs text-zinc-300 pt-1">
-                    <span className="text-emerald-400 font-semibold">День {d.day_number}: </span>
+                    <span className="text-[#00E676] font-semibold">День {d.day_number}: </span>
                     {d.exercises.map((e) => `${e.name} (${e.sets}×${e.reps})`).join(', ')}
                   </div>
                 ))}
@@ -361,7 +361,7 @@ export default function TrainerPrograms() {
         </div>
 
         {/* Exercises List */}
-        <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4">
+        <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4">
           <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300">
             Бібліотека вправ ({exercises.length})
           </h3>
@@ -369,7 +369,7 @@ export default function TrainerPrograms() {
             {exercises.map((ex) => (
               <div
                 key={ex.id}
-                className="bg-zinc-950 border border-zinc-800 rounded-lg p-4 flex flex-col justify-between text-xs"
+                className="bg-[#070B08] border border-emerald-950 rounded-lg p-4 flex flex-col justify-between text-xs"
               >
                 <div>
                   <div className="flex justify-between items-start gap-2">

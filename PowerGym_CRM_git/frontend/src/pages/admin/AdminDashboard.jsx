@@ -67,25 +67,25 @@ export default function AdminDashboard() {
         <div className="space-y-6">
           {/* KPI Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+            <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-5">
               <div className="text-xs uppercase tracking-wider text-zinc-400">Активних абонементів</div>
-              <div className="text-3xl font-black text-emerald-400 mt-2">
+              <div className="text-3xl font-black text-[#00E676] mt-2">
                 {summary?.active_clients_count ?? 0}
               </div>
             </div>
-            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+            <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-5">
               <div className="text-xs uppercase tracking-wider text-zinc-400">Тренерів у команді</div>
               <div className="text-3xl font-black text-white mt-2">
                 {summary?.total_trainers_count ?? 0}
               </div>
             </div>
-            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+            <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-5">
               <div className="text-xs uppercase tracking-wider text-zinc-400">Дохід за місяць</div>
-              <div className="text-3xl font-black text-emerald-400 mt-2">
+              <div className="text-3xl font-black text-[#00E676] mt-2">
                 {(summary?.current_month_revenue ?? 0).toFixed(0)} <span className="text-sm font-normal text-zinc-400">грн</span>
               </div>
             </div>
-            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+            <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-5">
               <div className="text-xs uppercase tracking-wider text-zinc-400">Занять сьогодні</div>
               <div className="text-3xl font-black text-white mt-2">
                 {summary?.classes_today_count ?? 0}
@@ -95,7 +95,7 @@ export default function AdminDashboard() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Revenue by Day */}
-            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4">
+            <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4">
               <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300">
                 Дохід за останні 30 днів
               </h3>
@@ -110,9 +110,9 @@ export default function AdminDashboard() {
                       <div key={label} className="text-xs">
                         <div className="flex justify-between text-zinc-400 mb-1">
                           <span>{label}</span>
-                          <span className="text-emerald-400 font-semibold">{val} грн</span>
+                          <span className="text-[#00E676] font-semibold">{val} грн</span>
                         </div>
-                        <div className="h-2 bg-zinc-950 rounded overflow-hidden">
+                        <div className="h-2 bg-[#070B08] rounded overflow-hidden">
                           <div className="h-full bg-emerald-500" style={{ width: `${widthPct}%` }} />
                         </div>
                       </div>
@@ -122,11 +122,11 @@ export default function AdminDashboard() {
               )}
 
               {Object.keys(revenue.breakdown_by_method || {}).length > 0 && (
-                <div className="pt-4 border-t border-zinc-800 flex flex-wrap gap-3 text-xs">
+                <div className="pt-4 border-t border-emerald-950 flex flex-wrap gap-3 text-xs">
                   {Object.entries(revenue.breakdown_by_method).map(([method, sum]) => (
                     <span
                       key={method}
-                      className="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-300"
+                      className="px-3 py-1.5 rounded-lg bg-[#070B08] border border-emerald-950 text-zinc-300"
                     >
                       {method}: <strong className="text-white">{sum} грн</strong>
                     </span>
@@ -136,7 +136,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* Hourly Gym Density */}
-            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4">
+            <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4">
               <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300">
                 Завантаженість залу по годинах
               </h3>
@@ -158,13 +158,13 @@ export default function AdminDashboard() {
                 })}
               </div>
               {summary?.top_3_class_types?.length > 0 && (
-                <div className="pt-3 border-t border-zinc-800">
+                <div className="pt-3 border-t border-emerald-950">
                   <div className="text-xs text-zinc-400 mb-2">Топ напрямків за бронюваннями:</div>
                   <div className="flex flex-wrap gap-2">
                     {summary.top_3_class_types.map((item) => (
                       <span
                         key={item.type}
-                        className="px-2.5 py-1 text-xs bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full"
+                        className="px-2.5 py-1 text-xs bg-emerald-500/10 border border-emerald-500/20 text-[#00E676] rounded-full"
                       >
                         {item.type} ({item.count})
                       </span>
@@ -177,20 +177,20 @@ export default function AdminDashboard() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Equipment Health & Upcoming Maintenance */}
-            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4">
+            <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4">
               <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300">
                 Стан обладнання та найближче ТО
               </h3>
               <div className="grid grid-cols-3 gap-3 text-center">
-                <div className="bg-zinc-950 border border-zinc-800 rounded-lg p-3">
-                  <div className="text-xl font-black text-emerald-400">{equipmentStats.working}</div>
+                <div className="bg-[#070B08] border border-emerald-950 rounded-lg p-3">
+                  <div className="text-xl font-black text-[#00E676]">{equipmentStats.working}</div>
                   <div className="text-[11px] text-zinc-400">Працює</div>
                 </div>
-                <div className="bg-zinc-950 border border-zinc-800 rounded-lg p-3">
+                <div className="bg-[#070B08] border border-emerald-950 rounded-lg p-3">
                   <div className="text-xl font-black text-amber-400">{equipmentStats.maintenance}</div>
                   <div className="text-[11px] text-zinc-400">На ТО</div>
                 </div>
-                <div className="bg-zinc-950 border border-zinc-800 rounded-lg p-3">
+                <div className="bg-[#070B08] border border-emerald-950 rounded-lg p-3">
                   <div className="text-xl font-black text-red-400">{equipmentStats.broken}</div>
                   <div className="text-[11px] text-zinc-400">Зламано</div>
                 </div>
@@ -203,7 +203,7 @@ export default function AdminDashboard() {
                   {upcomingMaint.map((item) => (
                     <div
                       key={item.id}
-                      className="bg-zinc-950 border border-amber-500/20 rounded-lg px-3.5 py-2.5 flex justify-between items-center text-xs"
+                      className="bg-[#070B08] border border-amber-500/20 rounded-lg px-3.5 py-2.5 flex justify-between items-center text-xs"
                     >
                       <div>
                         <div className="font-semibold text-zinc-200">{item.name}</div>
@@ -219,7 +219,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* Staff Notifications */}
-            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4">
+            <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4">
               <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300">
                 Сповіщення системи
               </h3>
@@ -232,8 +232,8 @@ export default function AdminDashboard() {
                       key={n.id}
                       className={`p-3 rounded-lg border text-xs flex justify-between items-start gap-3 ${
                         n.is_read
-                          ? 'bg-zinc-950/60 border-zinc-800 text-zinc-500'
-                          : 'bg-zinc-950 border-emerald-500/30 text-zinc-200'
+                          ? 'bg-[#070B08]/60 border-emerald-950 text-zinc-500'
+                          : 'bg-[#070B08] border-emerald-500/30 text-zinc-200'
                       }`}
                     >
                       <div>
@@ -243,7 +243,7 @@ export default function AdminDashboard() {
                       {!n.is_read && (
                         <button
                           onClick={() => markNotifRead(n.id)}
-                          className="text-emerald-400 hover:underline shrink-0"
+                          className="text-[#00E676] hover:underline shrink-0"
                         >
                           Прочитано
                         </button>

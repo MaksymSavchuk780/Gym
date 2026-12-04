@@ -116,7 +116,7 @@ export default function AdminSchedule() {
             className={`text-xs rounded-lg p-3 border ${
               msg.type === 'error'
                 ? 'bg-red-500/10 border-red-500/30 text-red-400'
-                : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+                : 'bg-emerald-500/10 border-emerald-500/30 text-[#00E676]'
             }`}
           >
             {msg.text}
@@ -125,16 +125,16 @@ export default function AdminSchedule() {
 
         <form
           onSubmit={handleCreateSchedule}
-          className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4"
+          className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4"
         >
-          <h3 className="text-sm font-bold uppercase tracking-wider text-emerald-400">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-[#00E676]">
             Додати заняття в розклад (з перевіркою конфліктів)
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
             <select
               value={form.class_type_id}
               onChange={(e) => setForm({ ...form, class_type_id: e.target.value })}
-              className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm text-zinc-200"
+              className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm text-zinc-200"
             >
               <option value="">Персональне / Без типу</option>
               {classTypes.map((ct) => (
@@ -147,7 +147,7 @@ export default function AdminSchedule() {
               required
               value={form.trainer_id}
               onChange={(e) => setForm({ ...form, trainer_id: e.target.value })}
-              className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm text-zinc-200"
+              className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm text-zinc-200"
             >
               <option value="">Тренер *</option>
               {trainers.map((t) => (
@@ -160,7 +160,7 @@ export default function AdminSchedule() {
               required
               value={form.room_id}
               onChange={(e) => setForm({ ...form, room_id: e.target.value })}
-              className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm text-zinc-200"
+              className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm text-zinc-200"
             >
               <option value="">Зала / Зона *</option>
               {zones.map((z) => (
@@ -175,32 +175,32 @@ export default function AdminSchedule() {
               placeholder="Місць"
               value={form.capacity}
               onChange={(e) => setForm({ ...form, capacity: e.target.value })}
-              className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+              className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
             />
             <input
               required
               type="date"
               value={form.date}
               onChange={(e) => setForm({ ...form, date: e.target.value })}
-              className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+              className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
             />
             <input
               required
               type="time"
               value={form.start_time}
               onChange={(e) => setForm({ ...form, start_time: e.target.value })}
-              className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+              className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
             />
             <input
               required
               type="time"
               value={form.end_time}
               onChange={(e) => setForm({ ...form, end_time: e.target.value })}
-              className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+              className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
             />
             <button
               type="submit"
-              className="bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-bold text-xs uppercase rounded-lg py-2.5"
+              className="bg-[#00E676] hover:bg-emerald-400 text-zinc-950 font-bold text-xs uppercase rounded-lg py-2.5"
             >
               Додати в розклад
             </button>
@@ -212,7 +212,7 @@ export default function AdminSchedule() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <form
             onSubmit={handleAddZone}
-            className="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-3"
+            className="bg-[#0C130E] border border-emerald-950 rounded-xl p-5 space-y-3"
           >
             <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
               Додати зону залу
@@ -223,7 +223,7 @@ export default function AdminSchedule() {
                 placeholder="Назва зони"
                 value={newZone.name}
                 onChange={(e) => setNewZone({ ...newZone, name: e.target.value })}
-                className="flex-1 bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+                className="flex-1 bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
               />
               <input
                 required
@@ -231,7 +231,7 @@ export default function AdminSchedule() {
                 min="1"
                 value={newZone.capacity}
                 onChange={(e) => setNewZone({ ...newZone, capacity: e.target.value })}
-                className="w-24 bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+                className="w-24 bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
               />
               <button className="bg-zinc-800 hover:bg-emerald-500 hover:text-zinc-950 px-4 rounded text-xs font-bold">
                 + Зона
@@ -241,7 +241,7 @@ export default function AdminSchedule() {
 
           <form
             onSubmit={handleAddClassType}
-            className="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-3"
+            className="bg-[#0C130E] border border-emerald-950 rounded-xl p-5 space-y-3"
           >
             <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
               Додати тип групового заняття
@@ -252,7 +252,7 @@ export default function AdminSchedule() {
                 placeholder="Назва напрямку"
                 value={newClassType.name}
                 onChange={(e) => setNewClassType({ ...newClassType, name: e.target.value })}
-                className="flex-1 bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+                className="flex-1 bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
               />
               <input
                 required
@@ -263,7 +263,7 @@ export default function AdminSchedule() {
                 onChange={(e) =>
                   setNewClassType({ ...newClassType, max_participants: e.target.value })
                 }
-                className="w-24 bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+                className="w-24 bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
               />
               <button className="bg-zinc-800 hover:bg-emerald-500 hover:text-zinc-950 px-4 rounded text-xs font-bold">
                 + Тип
@@ -275,9 +275,9 @@ export default function AdminSchedule() {
 
       {selectedEvent && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl max-w-md w-full p-6 space-y-4">
+          <div className="bg-[#0C130E] border border-emerald-950 rounded-xl max-w-md w-full p-6 space-y-4">
             <h3 className="text-lg font-bold">{selectedEvent.title}</h3>
-            <div className="text-xs text-zinc-300 space-y-1 bg-zinc-950 border border-zinc-800 rounded p-4">
+            <div className="text-xs text-zinc-300 space-y-1 bg-[#070B08] border border-emerald-950 rounded p-4">
               <div>Дата: {selectedEvent.date} ({selectedEvent.day_of_week})</div>
               <div>Час: {selectedEvent.start_time}–{selectedEvent.end_time}</div>
               <div>Тренер: {selectedEvent.trainer_name}</div>

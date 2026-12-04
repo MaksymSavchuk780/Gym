@@ -61,7 +61,7 @@ export default function DataTable({
   };
 
   return (
-    <div className="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-6 shadow-xl text-white">
+    <div className="w-full glass-panel border border-emerald-950 rounded-2xl p-6 shadow-emeraldSoft text-white">
       <div className="mb-4">
         <input
           type="text"
@@ -71,30 +71,30 @@ export default function DataTable({
             setPage(1);
           }}
           placeholder={searchPlaceholder}
-          className="w-full max-w-xs bg-zinc-950 border border-zinc-800 rounded px-4 py-2 text-sm focus:outline-none focus:border-emerald-500 transition-colors"
+          className="w-full max-w-xs bg-[#070B08] border border-emerald-950 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#00E676] transition-colors"
         />
       </div>
 
       {error && (
-        <div className="bg-red-500/10 border border-red-500/30 text-red-400 text-xs rounded p-3 mb-4 text-center">
+        <div className="bg-red-500/10 border border-red-500/30 text-red-400 text-xs rounded-xl p-3 mb-4 text-center">
           {error}
         </div>
       )}
 
-      <div className="overflow-x-auto rounded border border-zinc-800">
+      <div className="overflow-x-auto rounded-xl border border-emerald-950">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
-            <tr className="bg-zinc-950 border-b border-zinc-800 text-zinc-400 font-semibold uppercase tracking-wider text-xs">
+            <tr className="bg-[#070B08] border-b border-emerald-950 text-zinc-400 font-bold uppercase tracking-wider text-xs">
               {columns.map((col) => (
                 <th
                   key={col.accessor}
                   onClick={() => col.sortable && handleSort(col.accessor)}
-                  className={`px-5 py-3.5 ${col.sortable ? 'cursor-pointer hover:text-white select-none' : ''}`}
+                  className={`px-5 py-3.5 ${col.sortable ? 'cursor-pointer hover:text-[#00E676] select-none' : ''}`}
                 >
                   <div className="flex items-center gap-1">
                     {col.header}
                     {col.sortable && sortBy === col.accessor && (
-                      <span>{sortOrder === 'asc' ? '▲' : '▼'}</span>
+                      <span className="text-[#00E676]">{sortOrder === 'asc' ? '▲' : '▼'}</span>
                     )}
                   </div>
                 </th>
@@ -118,7 +118,7 @@ export default function DataTable({
               data.map((row, index) => (
                 <tr
                   key={row.id || index}
-                  className="border-b border-zinc-800 hover:bg-zinc-800/30 transition-colors"
+                  className="border-b border-emerald-950/60 hover:bg-emerald-950/25 transition-colors"
                 >
                   {columns.map((col) => (
                     <td key={col.accessor} className="px-5 py-3.5 text-zinc-300">
@@ -141,14 +141,14 @@ export default function DataTable({
             <button
               disabled={page === 1 || loading}
               onClick={() => setPage(page - 1)}
-              className="bg-zinc-950 border border-zinc-800 hover:border-zinc-700 disabled:opacity-40 px-3 py-1.5 rounded font-medium transition-colors"
+              className="bg-[#070B08] border border-emerald-950 hover:border-[#00E676]/50 disabled:opacity-40 px-3.5 py-1.5 rounded-lg font-semibold transition-colors"
             >
               Назад
             </button>
             <button
               disabled={page === totalPages || loading}
               onClick={() => setPage(page + 1)}
-              className="bg-zinc-950 border border-zinc-800 hover:border-zinc-700 disabled:opacity-40 px-3 py-1.5 rounded font-medium transition-colors"
+              className="bg-[#070B08] border border-emerald-950 hover:border-[#00E676]/50 disabled:opacity-40 px-3.5 py-1.5 rounded-lg font-semibold transition-colors"
             >
               Вперед
             </button>

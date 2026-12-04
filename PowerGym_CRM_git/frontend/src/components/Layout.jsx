@@ -42,10 +42,10 @@ export default function Layout({ children, title }) {
           end={Boolean(item.end)}
           onClick={() => setMobileOpen(false)}
           className={({ isActive }) =>
-            `block px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+            `block px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
               isActive
-                ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                : 'text-zinc-400 hover:text-white hover:bg-zinc-800/80 border border-transparent'
+                ? 'bg-[#00E676]/15 text-[#00E676] border border-emerald-500/40 shadow-[0_0_20px_-8px_rgba(0,230,118,0.5)]'
+                : 'text-zinc-400 hover:text-white hover:bg-emerald-950/40 border border-transparent'
             }`
           }
         >
@@ -56,32 +56,33 @@ export default function Layout({ children, title }) {
   );
 
   return (
-    <div className="flex min-h-screen bg-zinc-950 text-white w-full">
-      <aside className="hidden md:flex w-64 bg-zinc-900 border-r border-zinc-800 flex-col justify-between p-6 shrink-0">
+    <div className="flex min-h-screen bg-[#070B08] text-white w-full">
+      <aside className="hidden md:flex w-64 bg-[#0A110C] border-r border-emerald-950/90 flex-col justify-between p-6 shrink-0">
         <div>
           <div className="mb-8">
-            <Link to="/" className="inline-block">
-              <h2 className="text-xl font-black uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-green-500">
+            <Link to="/" className="inline-flex items-center gap-2 group">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#00E676] shadow-[0_0_10px_#00E676]" />
+              <span className="font-display text-2xl font-bold uppercase tracking-wider text-white group-hover:text-[#00E676] transition-colors">
                 PowerGym
-              </h2>
+              </span>
             </Link>
-            <span className="block text-xs text-zinc-500 font-mono mt-0.5">
+            <span className="block text-[11px] uppercase tracking-widest text-emerald-500/70 font-mono mt-1">
               роль: {user?.role}
             </span>
           </div>
           {renderLinks()}
         </div>
 
-        <div className="space-y-2 pt-6 border-t border-zinc-800">
+        <div className="space-y-2 pt-6 border-t border-emerald-950/90">
           <Link
             to="/"
-            className="block w-full text-center bg-zinc-950 hover:bg-zinc-800 text-zinc-300 font-medium text-xs py-2.5 rounded-lg border border-zinc-800 transition-colors"
+            className="block w-full text-center bg-[#070B08] hover:border-emerald-500/50 text-zinc-300 font-semibold text-xs py-2.5 rounded-xl border border-emerald-950 transition-colors"
           >
             На сайт клубу
           </Link>
           <button
-            onClick={logout}
-            className="w-full bg-zinc-800 hover:bg-red-950/40 hover:text-red-400 text-zinc-300 font-semibold text-sm py-2.5 rounded-lg transition-colors border border-transparent hover:border-red-900/30"
+            onClick={() => logout(true)}
+            className="w-full bg-emerald-950/40 hover:bg-red-950/50 hover:text-red-400 text-zinc-300 font-semibold text-xs uppercase tracking-wider py-2.5 rounded-xl transition-colors border border-emerald-950 hover:border-red-900/40"
           >
             Вийти з системи
           </button>
@@ -89,11 +90,13 @@ export default function Layout({ children, title }) {
       </aside>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 bg-black/70 md:hidden flex">
-          <div className="w-72 bg-zinc-900 border-r border-zinc-800 p-6 flex flex-col justify-between">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm md:hidden flex">
+          <div className="w-72 bg-[#0A110C] border-r border-emerald-950 p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-6">
-                <span className="text-lg font-black uppercase text-emerald-400">PowerGym</span>
+                <span className="font-display text-xl font-bold uppercase text-[#00E676]">
+                  PowerGym
+                </span>
                 <button
                   onClick={() => setMobileOpen(false)}
                   className="text-zinc-400 hover:text-white text-sm px-2 py-1"
@@ -103,17 +106,17 @@ export default function Layout({ children, title }) {
               </div>
               {renderLinks()}
             </div>
-            <div className="space-y-2 pt-4 border-t border-zinc-800">
+            <div className="space-y-2 pt-4 border-t border-emerald-950">
               <Link
                 to="/"
                 onClick={() => setMobileOpen(false)}
-                className="block w-full text-center bg-zinc-950 text-zinc-300 text-xs py-2.5 rounded-lg border border-zinc-800"
+                className="block w-full text-center bg-[#070B08] text-zinc-300 text-xs py-2.5 rounded-xl border border-emerald-950"
               >
                 На сайт клубу
               </Link>
               <button
-                onClick={logout}
-                className="w-full bg-zinc-800 text-red-400 font-semibold text-sm py-2.5 rounded-lg"
+                onClick={() => logout(true)}
+                className="w-full bg-red-950/40 text-red-400 font-semibold text-xs uppercase py-2.5 rounded-xl border border-red-900/40"
               >
                 Вийти
               </button>
@@ -124,21 +127,21 @@ export default function Layout({ children, title }) {
       )}
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 bg-zinc-900 border-b border-zinc-800 flex items-center justify-between px-4 md:px-8">
+        <header className="h-16 bg-[#0A110C]/90 backdrop-blur border-b border-emerald-950/90 flex items-center justify-between px-4 md:px-8">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setMobileOpen(true)}
-              className="md:hidden bg-zinc-800 px-2.5 py-1.5 rounded text-xs text-zinc-200"
+              className="md:hidden bg-[#070B08] border border-emerald-950 px-3 py-1.5 rounded-lg text-xs text-zinc-200"
             >
               Меню
             </button>
-            <h1 className="text-base md:text-lg font-bold uppercase tracking-wide text-zinc-100 truncate">
+            <h1 className="font-display text-lg md:text-2xl font-bold uppercase tracking-wide text-zinc-100 truncate">
               {title}
             </h1>
           </div>
           <div className="flex items-center space-x-3 shrink-0">
-            <span className="hidden sm:inline text-sm text-zinc-400">{user?.email}</span>
-            <div className="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500 flex items-center justify-center text-emerald-400 text-xs font-bold">
+            <span className="hidden sm:inline text-xs text-zinc-400">{user?.email}</span>
+            <div className="w-8 h-8 rounded-full bg-[#00E676]/15 border border-[#00E676]/50 flex items-center justify-center text-[#00E676] text-xs font-extrabold">
               {user?.role?.slice(0, 2).toUpperCase()}
             </div>
           </div>

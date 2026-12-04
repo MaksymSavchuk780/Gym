@@ -80,7 +80,7 @@ export default function ClientBookings() {
             className={`text-xs rounded-lg p-3 border ${
               msg.type === 'error'
                 ? 'bg-red-500/10 border-red-500/30 text-red-400'
-                : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+                : 'bg-emerald-500/10 border-emerald-500/30 text-[#00E676]'
             }`}
           >
             {msg.text}
@@ -89,7 +89,7 @@ export default function ClientBookings() {
 
         <ScheduleCalendar events={schedule} onEventClick={(ev) => setSelectedEvent(ev)} />
 
-        <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4">
+        <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4">
           <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300">
             Мої бронювання ({myBookings.length})
           </h3>
@@ -102,7 +102,7 @@ export default function ClientBookings() {
               {myBookings.map((b) => (
                 <div
                   key={b.id}
-                  className="bg-zinc-950 border border-zinc-800 rounded-lg px-4 py-3 flex flex-wrap justify-between items-center gap-3 text-xs"
+                  className="bg-[#070B08] border border-emerald-950 rounded-lg px-4 py-3 flex flex-wrap justify-between items-center gap-3 text-xs"
                 >
                   <div>
                     <div className="font-bold text-sm text-white">{b.title}</div>
@@ -141,9 +141,9 @@ export default function ClientBookings() {
 
       {selectedEvent && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl max-w-md w-full p-6 space-y-4">
+          <div className="bg-[#0C130E] border border-emerald-950 rounded-xl max-w-md w-full p-6 space-y-4">
             <h3 className="text-lg font-bold">{selectedEvent.title}</h3>
-            <div className="text-xs text-zinc-300 space-y-1 bg-zinc-950 border border-zinc-800 rounded p-4">
+            <div className="text-xs text-zinc-300 space-y-1 bg-[#070B08] border border-emerald-950 rounded p-4">
               <div>Дата: {selectedEvent.date} ({selectedEvent.day_of_week})</div>
               <div>Час: {selectedEvent.start_time}–{selectedEvent.end_time}</div>
               <div>Тренер: {selectedEvent.trainer_name}</div>
@@ -153,7 +153,7 @@ export default function ClientBookings() {
             <div className="flex gap-2">
               <button
                 onClick={() => bookClass(selectedEvent.id)}
-                className="flex-1 bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-bold text-xs uppercase py-2.5 rounded-lg"
+                className="flex-1 bg-[#00E676] hover:bg-emerald-400 text-zinc-950 font-bold text-xs uppercase py-2.5 rounded-lg"
               >
                 Забронювати місце
               </button>
@@ -172,7 +172,7 @@ export default function ClientBookings() {
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
           <form
             onSubmit={submitReview}
-            className="bg-zinc-900 border border-zinc-800 rounded-xl max-w-md w-full p-6 space-y-4"
+            className="bg-[#0C130E] border border-emerald-950 rounded-xl max-w-md w-full p-6 space-y-4"
           >
             <h3 className="text-lg font-bold">
               Відгук про тренера: {reviewModal.booking?.trainer_name}
@@ -180,7 +180,7 @@ export default function ClientBookings() {
             <select
               value={reviewModal.rating}
               onChange={(e) => setReviewModal({ ...reviewModal, rating: e.target.value })}
-              className="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm text-zinc-200"
+              className="w-full bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm text-zinc-200"
             >
               {[5, 4, 3, 2, 1].map((n) => (
                 <option key={n} value={n}>
@@ -193,7 +193,7 @@ export default function ClientBookings() {
               placeholder="Ваш коментар..."
               value={reviewModal.comment}
               onChange={(e) => setReviewModal({ ...reviewModal, comment: e.target.value })}
-              className="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+              className="w-full bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
             />
             <div className="flex gap-2">
               <button

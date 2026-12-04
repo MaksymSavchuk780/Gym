@@ -28,7 +28,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <div className="min-h-screen bg-zinc-950 font-sans text-white w-full">
+        <div className="min-h-screen bg-[#070B08] font-sans text-white w-full">
           <Routes>
             {/* Публічна сторінка для відвідувачів + авторизація */}
             <Route path="/" element={<HomePage />} />

@@ -65,7 +65,7 @@ export default function TrainerClients() {
             className={`text-xs rounded-lg p-3 border ${
               msg.type === 'error'
                 ? 'bg-red-500/10 border-red-500/30 text-red-400'
-                : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+                : 'bg-emerald-500/10 border-emerald-500/30 text-[#00E676]'
             }`}
           >
             {msg.text}
@@ -74,9 +74,9 @@ export default function TrainerClients() {
 
         <form
           onSubmit={handleAssign}
-          className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4"
+          className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4"
         >
-          <h3 className="text-sm font-bold uppercase tracking-wider text-emerald-400">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-[#00E676]">
             Призначити програму тренувань клієнту
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
@@ -84,7 +84,7 @@ export default function TrainerClients() {
               required
               value={assignForm.client_id}
               onChange={(e) => setAssignForm({ ...assignForm, client_id: e.target.value })}
-              className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm text-zinc-200"
+              className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm text-zinc-200"
             >
               <option value="">Оберіть клієнта *</option>
               {allClients.map((c) => (
@@ -97,7 +97,7 @@ export default function TrainerClients() {
               required
               value={assignForm.program_id}
               onChange={(e) => setAssignForm({ ...assignForm, program_id: e.target.value })}
-              className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm text-zinc-200"
+              className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm text-zinc-200"
             >
               <option value="">Програма *</option>
               {programs.map((p) => (
@@ -110,25 +110,25 @@ export default function TrainerClients() {
               type="date"
               value={assignForm.start_date}
               onChange={(e) => setAssignForm({ ...assignForm, start_date: e.target.value })}
-              className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+              className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
             />
             <input
               type="date"
               value={assignForm.end_date}
               onChange={(e) => setAssignForm({ ...assignForm, end_date: e.target.value })}
-              className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+              className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
             />
           </div>
           <button
             type="submit"
-            className="bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-bold text-xs uppercase px-5 py-2.5 rounded-lg"
+            className="bg-[#00E676] hover:bg-emerald-400 text-zinc-950 font-bold text-xs uppercase px-5 py-2.5 rounded-lg"
           >
             Призначити програму
           </button>
         </form>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-3">
+          <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-3">
             <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300">
               Клієнти, з якими я працюю ({myClients.length})
             </h3>
@@ -139,7 +139,7 @@ export default function TrainerClients() {
                 {myClients.map((c) => (
                   <div
                     key={c.client_id}
-                    className="bg-zinc-950 border border-zinc-800 rounded-lg p-3.5 flex justify-between items-center text-xs"
+                    className="bg-[#070B08] border border-emerald-950 rounded-lg p-3.5 flex justify-between items-center text-xs"
                   >
                     <div>
                       <div className="font-semibold text-white">
@@ -148,7 +148,7 @@ export default function TrainerClients() {
                       <div className="text-zinc-500">{c.email}</div>
                     </div>
                     {c.goal && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400">
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-[#00E676]">
                         {c.goal}
                       </span>
                     )}
@@ -158,7 +158,7 @@ export default function TrainerClients() {
             )}
           </div>
 
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-3">
+          <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-3">
             <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300">
               Призначені програми ({assignments.length})
             </h3>
@@ -169,11 +169,11 @@ export default function TrainerClients() {
                 {assignments.map((a) => (
                   <div
                     key={a.id}
-                    className="bg-zinc-950 border border-zinc-800 rounded-lg p-3.5 text-xs space-y-1.5"
+                    className="bg-[#070B08] border border-emerald-950 rounded-lg p-3.5 text-xs space-y-1.5"
                   >
                     <div className="flex justify-between">
                       <span className="font-semibold text-white">{a.client_name}</span>
-                      <span className="text-emerald-400 font-bold">{a.progress_percent}%</span>
+                      <span className="text-[#00E676] font-bold">{a.progress_percent}%</span>
                     </div>
                     <div className="text-zinc-400">
                       {a.program_name} · {a.start_date} — {a.end_date}

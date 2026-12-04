@@ -79,7 +79,7 @@ export default function TrainerDashboard() {
             className={`text-xs rounded-lg p-3 border ${
               msg.type === 'error'
                 ? 'bg-red-500/10 border-red-500/30 text-red-400'
-                : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+                : 'bg-emerald-500/10 border-emerald-500/30 text-[#00E676]'
             }`}
           >
             {msg.text}
@@ -90,9 +90,9 @@ export default function TrainerDashboard() {
           {/* Trainer Profile */}
           <form
             onSubmit={saveProfile}
-            className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-3"
+            className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-3"
           >
-            <h3 className="text-sm font-bold uppercase tracking-wider text-emerald-400">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#00E676]">
               Мій профіль тренера
             </h3>
             <div className="text-xs text-zinc-400">
@@ -103,7 +103,7 @@ export default function TrainerDashboard() {
               <input
                 value={profileForm.specialization}
                 onChange={(e) => setProfileForm({ ...profileForm, specialization: e.target.value })}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+                className="w-full bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
               />
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -115,7 +115,7 @@ export default function TrainerDashboard() {
                   onChange={(e) =>
                     setProfileForm({ ...profileForm, experience_years: e.target.value })
                   }
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+                  className="w-full bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -124,7 +124,7 @@ export default function TrainerDashboard() {
                   type="number"
                   value={profileForm.hourly_rate}
                   onChange={(e) => setProfileForm({ ...profileForm, hourly_rate: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+                  className="w-full bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
                 />
               </div>
             </div>
@@ -134,19 +134,19 @@ export default function TrainerDashboard() {
                 rows="3"
                 value={profileForm.bio}
                 onChange={(e) => setProfileForm({ ...profileForm, bio: e.target.value })}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+                className="w-full bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
               />
             </div>
             <button
               type="submit"
-              className="w-full bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-bold text-xs uppercase py-2.5 rounded-lg"
+              className="w-full bg-[#00E676] hover:bg-emerald-400 text-zinc-950 font-bold text-xs uppercase py-2.5 rounded-lg"
             >
               Зберегти профіль
             </button>
           </form>
 
           {/* Trainer Schedule */}
-          <div className="lg:col-span-2 bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4">
+          <div className="lg:col-span-2 bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4">
             <div className="flex justify-between items-center">
               <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-200">
                 Мій розклад занять ({schedule.length})
@@ -154,7 +154,7 @@ export default function TrainerDashboard() {
               {selectedScheduleId && (
                 <button
                   onClick={() => setSelectedScheduleId(null)}
-                  className="text-xs text-emerald-400 hover:underline"
+                  className="text-xs text-[#00E676] hover:underline"
                 >
                   Показати всі записи
                 </button>
@@ -169,10 +169,10 @@ export default function TrainerDashboard() {
                   <div
                     key={s.schedule_id}
                     onClick={() => setSelectedScheduleId(s.schedule_id)}
-                    className={`bg-zinc-950 border rounded-lg p-4 cursor-pointer transition-colors ${
+                    className={`bg-[#070B08] border rounded-lg p-4 cursor-pointer transition-colors ${
                       selectedScheduleId === s.schedule_id
                         ? 'border-emerald-500'
-                        : 'border-zinc-800 hover:border-zinc-700'
+                        : 'border-emerald-950 hover:border-zinc-700'
                     }`}
                   >
                     <div className="flex justify-between items-start gap-2">
@@ -186,7 +186,7 @@ export default function TrainerDashboard() {
                     </div>
                     <div className="text-xs text-zinc-500 mt-1 flex justify-between">
                       <span>{s.room_name}</span>
-                      <span className="text-emerald-400">
+                      <span className="text-[#00E676]">
                         Записано: {s.booked}/{s.capacity}
                       </span>
                     </div>
@@ -198,7 +198,7 @@ export default function TrainerDashboard() {
         </div>
 
         {/* Attendance Marking for Trainer Sessions */}
-        <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4">
+        <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4">
           <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300">
             Відмітка відвідуваності клієнтів
           </h3>
@@ -208,7 +208,7 @@ export default function TrainerDashboard() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-zinc-800 text-zinc-400 uppercase">
+                  <tr className="border-b border-emerald-950 text-zinc-400 uppercase">
                     <th className="py-3 pr-4">Клієнт</th>
                     <th className="py-3 pr-4">Заняття</th>
                     <th className="py-3 pr-4">Дата / Час</th>
@@ -218,7 +218,7 @@ export default function TrainerDashboard() {
                 </thead>
                 <tbody>
                   {filteredBookings.map((b) => (
-                    <tr key={b.id} className="border-b border-zinc-800/60">
+                    <tr key={b.id} className="border-b border-emerald-950/60">
                       <td className="py-3 pr-4 font-semibold text-white">{b.client_name}</td>
                       <td className="py-3 pr-4">{b.title}</td>
                       <td className="py-3 pr-4 text-zinc-400">
@@ -230,7 +230,7 @@ export default function TrainerDashboard() {
                       <td className="py-3 flex gap-2">
                         <button
                           onClick={() => markAttendance(b.id, 'attended')}
-                          className="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25"
+                          className="px-2.5 py-1 rounded bg-emerald-500/15 text-[#00E676] hover:bg-emerald-500/25"
                         >
                           Присутній
                         </button>

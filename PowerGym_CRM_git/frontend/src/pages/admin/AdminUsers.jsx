@@ -94,7 +94,7 @@ export default function AdminUsers() {
         <span
           className={`px-2.5 py-0.5 text-xs rounded-full border ${
             r.status === 'active'
-              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+              ? 'bg-emerald-500/10 border-emerald-500/30 text-[#00E676]'
               : r.status === 'blocked'
               ? 'bg-amber-500/10 border-amber-500/30 text-amber-400'
               : 'bg-red-500/10 border-red-500/30 text-red-400'
@@ -112,7 +112,7 @@ export default function AdminUsers() {
           {r.status !== 'active' ? (
             <button
               onClick={() => changeStatus(r.id, 'active')}
-              className="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25"
+              className="px-2.5 py-1 rounded bg-emerald-500/15 text-[#00E676] hover:bg-emerald-500/25"
             >
               Активувати
             </button>
@@ -137,7 +137,7 @@ export default function AdminUsers() {
             className={`text-xs rounded-lg p-3 border ${
               msg.type === 'error'
                 ? 'bg-red-500/10 border-red-500/30 text-red-400'
-                : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+                : 'bg-emerald-500/10 border-emerald-500/30 text-[#00E676]'
             }`}
           >
             {msg.text}
@@ -152,7 +152,7 @@ export default function AdminUsers() {
                 setRoleFilter(e.target.value);
                 setRefreshKey((k) => k + 1);
               }}
-              className="bg-zinc-900 border border-zinc-800 rounded-lg px-3.5 py-2 text-sm text-zinc-200"
+              className="bg-[#0C130E] border border-emerald-950 rounded-lg px-3.5 py-2 text-sm text-zinc-200"
             >
               <option value="">Усі ролі</option>
               <option value="client">Клієнти</option>
@@ -167,7 +167,7 @@ export default function AdminUsers() {
                 setStatusFilter(e.target.value);
                 setRefreshKey((k) => k + 1);
               }}
-              className="bg-zinc-900 border border-zinc-800 rounded-lg px-3.5 py-2 text-sm text-zinc-200"
+              className="bg-[#0C130E] border border-emerald-950 rounded-lg px-3.5 py-2 text-sm text-zinc-200"
             >
               <option value="">Усі статуси</option>
               <option value="active">Active</option>
@@ -179,7 +179,7 @@ export default function AdminUsers() {
           {currentUser?.role === 'admin' && (
             <button
               onClick={() => setShowCreate(!showCreate)}
-              className="bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg"
+              className="bg-[#00E676] hover:bg-emerald-400 text-zinc-950 font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg"
             >
               {showCreate ? 'Скасувати' : '+ Новий користувач'}
             </button>
@@ -189,7 +189,7 @@ export default function AdminUsers() {
         {showCreate && (
           <form
             onSubmit={handleCreate}
-            className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 grid grid-cols-1 md:grid-cols-3 gap-4"
+            className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 grid grid-cols-1 md:grid-cols-3 gap-4"
           >
             <input
               required
@@ -197,7 +197,7 @@ export default function AdminUsers() {
               placeholder="Email *"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="bg-zinc-950 border border-zinc-800 rounded px-3.5 py-2 text-sm"
+              className="bg-[#070B08] border border-emerald-950 rounded px-3.5 py-2 text-sm"
             />
             <input
               required
@@ -205,12 +205,12 @@ export default function AdminUsers() {
               placeholder="Пароль *"
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
-              className="bg-zinc-950 border border-zinc-800 rounded px-3.5 py-2 text-sm"
+              className="bg-[#070B08] border border-emerald-950 rounded px-3.5 py-2 text-sm"
             />
             <select
               value={form.role}
               onChange={(e) => setForm({ ...form, role: e.target.value })}
-              className="bg-zinc-950 border border-zinc-800 rounded px-3.5 py-2 text-sm text-zinc-200"
+              className="bg-[#070B08] border border-emerald-950 rounded px-3.5 py-2 text-sm text-zinc-200"
             >
               <option value="client">Клієнт</option>
               <option value="trainer">Тренер</option>
@@ -221,31 +221,31 @@ export default function AdminUsers() {
               placeholder="Ім'я"
               value={form.first_name}
               onChange={(e) => setForm({ ...form, first_name: e.target.value })}
-              className="bg-zinc-950 border border-zinc-800 rounded px-3.5 py-2 text-sm"
+              className="bg-[#070B08] border border-emerald-950 rounded px-3.5 py-2 text-sm"
             />
             <input
               placeholder="Прізвище"
               value={form.last_name}
               onChange={(e) => setForm({ ...form, last_name: e.target.value })}
-              className="bg-zinc-950 border border-zinc-800 rounded px-3.5 py-2 text-sm"
+              className="bg-[#070B08] border border-emerald-950 rounded px-3.5 py-2 text-sm"
             />
             <input
               placeholder="Телефон"
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
-              className="bg-zinc-950 border border-zinc-800 rounded px-3.5 py-2 text-sm"
+              className="bg-[#070B08] border border-emerald-950 rounded px-3.5 py-2 text-sm"
             />
             {form.role === 'trainer' && (
               <input
                 placeholder="Спеціалізація тренера"
                 value={form.specialization}
                 onChange={(e) => setForm({ ...form, specialization: e.target.value })}
-                className="md:col-span-2 bg-zinc-950 border border-zinc-800 rounded px-3.5 py-2 text-sm"
+                className="md:col-span-2 bg-[#070B08] border border-emerald-950 rounded px-3.5 py-2 text-sm"
               />
             )}
             <button
               type="submit"
-              className="bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-bold text-xs uppercase py-2.5 rounded-lg"
+              className="bg-[#00E676] hover:bg-emerald-400 text-zinc-950 font-bold text-xs uppercase py-2.5 rounded-lg"
             >
               Створити
             </button>

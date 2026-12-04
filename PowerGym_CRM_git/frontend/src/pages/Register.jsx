@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { api } from '../api/axios';
+import zonesImg from '../assets/gym-zones.jpg';
 
 const registerSchema = z
   .object({
@@ -47,12 +48,6 @@ export default function Register() {
   const onSubmit = async (data) => {
     setApiError('');
     setApiSuccess('');
-
-    if (data.role === 'admin' && data.secretKey !== 'SUPER_SECRET_123') {
-      setApiError('Неправильний секретний ключ адміністратора!');
-      return;
-    }
-
     setLoading(true);
     try {
       await api.post('/auth/register', {
@@ -72,7 +67,7 @@ export default function Register() {
         serverErr ||
         (status
           ? `Помилка сервера (HTTP ${status})`
-          : "Сервер недоступний. Перевірте, чи запущено backend.");
+          : 'Сервер недоступний. Перевірте, чи запущено backend.');
       setApiError(errorMsg);
     } finally {
       setLoading(false);
@@ -80,143 +75,175 @@ export default function Register() {
   };
 
   return (
-    <div className="w-full min-h-screen flex items-center justify-center p-4 bg-zinc-950">
-      <div className="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-xl p-8 shadow-2xl text-white my-8">
-        <div className="text-center mb-6">
-          <Link
-            to="/"
-            className="text-3xl font-black tracking-tight uppercase text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-green-500"
-          >
-            Реєстрація
+    <div className="min-h-screen w-full bg-[#070B08] text-white grid grid-cols-1 lg:grid-cols-2">
+      {/* Editorial Visual Panel */}
+      <div className="hidden lg:flex relative overflow-hidden border-r border-emerald-950/70">
+        <img
+          src={zonesImg}
+          alt="PowerGym функціональна зона"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#070B08] via-[#070B08]/55 to-emerald-950/30" />
+        <div className="relative z-10 flex flex-col justify-between p-12 w-full">
+          <Link to="/" className="inline-flex items-center gap-2.5 w-fit">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#00E676] shadow-[0_0_12px_#00E676]" />
+            <span className="font-display text-2xl font-bold uppercase tracking-wider">PowerGym</span>
           </Link>
-          <p className="text-zinc-400 text-sm mt-2">Створення акаунта PowerGym CRM</p>
+          <div className="max-w-md space-y-3">
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#00E676]">
+              Join The Club
+            </span>
+            <h2 className="font-display text-5xl font-bold uppercase leading-[0.95]">
+              ПОЧНИ СВІЙ ПЕРШИЙ ЦИКЛ СЬОГОДНІ
+            </h2>
+            <p className="text-sm text-zinc-300 leading-relaxed">
+              Створіть профіль за хвилину, оберіть абонемент та бронюйте групові або персональні
+              тренування онлайн.
+            </p>
+          </div>
         </div>
+      </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          {apiError && (
-            <div className="bg-red-500/10 border border-red-500/30 text-red-400 text-xs rounded p-3 text-center">
-              {apiError}
-            </div>
-          )}
+      {/* Registration Form Panel */}
+      <div className="flex items-center justify-center p-6 sm:p-10">
+        <div className="w-full max-w-md glass-panel border border-emerald-900/50 rounded-2xl p-8 shadow-emeraldSoft">
+          <div className="mb-6">
+            <Link
+              to="/"
+              className="lg:hidden inline-flex items-center gap-2 font-display text-xl font-bold uppercase text-emerald-400 mb-3"
+            >
+              PowerGym
+            </Link>
+            <h1 className="font-display text-3xl font-bold uppercase tracking-wide">Реєстрація</h1>
+            <p className="text-zinc-400 text-xs mt-1">Створення акаунта PowerGym CRM</p>
+          </div>
 
-          {apiSuccess && (
-            <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs rounded p-3 text-center">
-              {apiSuccess}
-              <div className="mt-2">
-                <Link to="/login" className="text-emerald-400 underline font-bold">
-                  Перейти до входу
-                </Link>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            {apiError && (
+              <div className="bg-red-500/10 border border-red-500/30 text-red-400 text-xs rounded-lg p-3 text-center">
+                {apiError}
+              </div>
+            )}
+
+            {apiSuccess && (
+              <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs rounded-lg p-3 text-center">
+                {apiSuccess}
+                <div className="mt-2">
+                  <Link to="/login" className="text-[#00E676] underline font-bold">
+                    Перейти до входу
+                  </Link>
+                </div>
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
+                  Ім&apos;я
+                </label>
+                <input
+                  type="text"
+                  {...register('first_name')}
+                  placeholder="Олена"
+                  className="w-full bg-[#070B08] border border-emerald-950 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#00E676]"
+                />
+                {errors.first_name && (
+                  <p className="text-red-400 text-xs mt-1">{errors.first_name.message}</p>
+                )}
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
+                  Прізвище
+                </label>
+                <input
+                  type="text"
+                  {...register('last_name')}
+                  placeholder="Коваль"
+                  className="w-full bg-[#070B08] border border-emerald-950 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#00E676]"
+                />
+                {errors.last_name && (
+                  <p className="text-red-400 text-xs mt-1">{errors.last_name.message}</p>
+                )}
               </div>
             </div>
-          )}
 
-          <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
-                Ім&apos;я
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
+                Email адреса
               </label>
               <input
-                type="text"
-                {...register('first_name')}
-                placeholder="Олена"
-                className="w-full bg-zinc-950 border border-zinc-800 rounded px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500"
+                type="email"
+                {...register('email')}
+                placeholder="sportsman@gym.com"
+                className="w-full bg-[#070B08] border border-emerald-950 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#00E676]"
               />
-              {errors.first_name && (
-                <p className="text-red-400 text-xs mt-1">{errors.first_name.message}</p>
-              )}
+              {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email.message}</p>}
             </div>
+
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
-                Прізвище
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
+                Пароль
               </label>
               <input
-                type="text"
-                {...register('last_name')}
-                placeholder="Коваль"
-                className="w-full bg-zinc-950 border border-zinc-800 rounded px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500"
+                type="password"
+                {...register('password')}
+                placeholder="••••••••"
+                className="w-full bg-[#070B08] border border-emerald-950 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#00E676]"
               />
-              {errors.last_name && (
-                <p className="text-red-400 text-xs mt-1">{errors.last_name.message}</p>
+              {errors.password && (
+                <p className="text-red-400 text-xs mt-1">{errors.password.message}</p>
               )}
             </div>
-          </div>
 
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
-              Email адреса
-            </label>
-            <input
-              type="email"
-              {...register('email')}
-              placeholder="sportsman@gym.com"
-              className="w-full bg-zinc-950 border border-zinc-800 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500"
-            />
-            {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email.message}</p>}
-          </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
+                Роль у системі
+              </label>
+              <select
+                {...register('role')}
+                className="w-full bg-[#070B08] border border-emerald-950 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#00E676] text-zinc-200"
+              >
+                <option value="client">Клієнт залу</option>
+                <option value="trainer">Тренер</option>
+                <option value="admin">Адміністратор</option>
+              </select>
+            </div>
 
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
-              Пароль
-            </label>
-            <input
-              type="password"
-              {...register('password')}
-              placeholder="••••••••"
-              className="w-full bg-zinc-950 border border-zinc-800 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500"
-            />
-            {errors.password && (
-              <p className="text-red-400 text-xs mt-1">{errors.password.message}</p>
+            {selectedRole === 'admin' && (
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-red-400 mb-1.5">
+                  Секретний ключ адміна
+                </label>
+                <input
+                  type="text"
+                  {...register('secretKey')}
+                  placeholder="Введіть код доступу..."
+                  className="w-full bg-[#070B08] border border-red-900/50 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-500"
+                />
+                {errors.secretKey && (
+                  <p className="text-red-400 text-xs mt-1">{errors.secretKey.message}</p>
+                )}
+              </div>
             )}
-          </div>
 
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
-              Роль у системі
-            </label>
-            <select
-              {...register('role')}
-              className="w-full bg-zinc-950 border border-zinc-800 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500 text-zinc-300"
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-[#00E676] hover:bg-emerald-400 disabled:opacity-50 text-zinc-950 font-extrabold uppercase tracking-wider text-xs py-3.5 rounded-xl transition-all shadow-emeraldGlow mt-2"
             >
-              <option value="client">Клієнт залу</option>
-              <option value="trainer">Тренер</option>
-              <option value="admin">Адміністратор</option>
-            </select>
-          </div>
+              {loading ? 'Створення...' : 'Зареєструватися'}
+            </button>
 
-          {selectedRole === 'admin' && (
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-red-400 mb-1.5">
-                Секретний ключ адміна
-              </label>
-              <input
-                type="text"
-                {...register('secretKey')}
-                placeholder="Введіть код доступу..."
-                className="w-full bg-zinc-950 border border-red-900/50 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-red-500"
-              />
-              {errors.secretKey && (
-                <p className="text-red-400 text-xs mt-1">{errors.secretKey.message}</p>
-              )}
+            <div className="flex justify-between items-center text-xs text-zinc-500 pt-2">
+              <Link to="/" className="hover:text-emerald-400 transition-colors">
+                ← На головну
+              </Link>
+              <Link to="/login" className="hover:text-emerald-400 transition-colors">
+                Вже є акаунт? Увійти
+              </Link>
             </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-zinc-950 font-bold uppercase tracking-wide text-sm py-3 rounded transition-colors shadow-lg shadow-emerald-500/10 mt-2"
-          >
-            {loading ? 'Створення...' : 'Зареєструватися'}
-          </button>
-
-          <div className="flex justify-between items-center text-xs text-zinc-500 pt-2">
-            <Link to="/" className="hover:text-zinc-300 transition-colors">
-              ← На головну
-            </Link>
-            <Link to="/login" className="hover:text-zinc-300 transition-colors">
-              Вже є акаунт? Увійти
-            </Link>
-          </div>
-        </form>
+          </form>
+        </div>
       </div>
     </div>
   );

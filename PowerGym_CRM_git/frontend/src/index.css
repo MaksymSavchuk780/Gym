@@ -2,12 +2,66 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    background-color: #070B08;
+    color: #F4F7F5;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #070B08;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1B2E22;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #10B981;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.text-outline-emerald {
+  -webkit-text-stroke: 1px rgba(16, 185, 129, 0.6);
+  color: transparent;
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(16, 26, 19, 0.88), rgba(9, 15, 11, 0.92));
+  backdrop-filter: blur(14px);
+}
+
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 textarea:-webkit-autofill,
 select:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 1000px #09090b inset !important;
+  -webkit-box-shadow: 0 0 0 1000px #070B08 inset !important;
   -webkit-text-fill-color: #ffffff !important;
   caret-color: #ffffff;
   transition: background-color 5000s ease-in-out 0s;

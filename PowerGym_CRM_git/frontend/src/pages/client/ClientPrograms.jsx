@@ -64,7 +64,7 @@ export default function ClientPrograms() {
             className={`text-xs rounded-lg p-3 border ${
               msg.type === 'error'
                 ? 'bg-red-500/10 border-red-500/30 text-red-400'
-                : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+                : 'bg-emerald-500/10 border-emerald-500/30 text-[#00E676]'
             }`}
           >
             {msg.text}
@@ -72,7 +72,7 @@ export default function ClientPrograms() {
         )}
 
         {assignments.length === 0 ? (
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 text-sm text-zinc-400">
+          <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 text-sm text-zinc-400">
             Вам ще не призначено жодної програми тренувань. Зверніться до свого тренера!
           </div>
         ) : (
@@ -81,7 +81,7 @@ export default function ClientPrograms() {
             const progress = logData?.progress_percent ?? cp.progress_percent ?? 0;
 
             return (
-              <div key={cp.id} className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-5">
+              <div key={cp.id} className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-5">
                 <div className="flex flex-wrap justify-between items-start gap-4">
                   <div>
                     <h3 className="text-lg font-bold">{cp.program_name}</h3>
@@ -90,8 +90,8 @@ export default function ClientPrograms() {
                     </p>
                   </div>
                   <div className="text-right">
-                    <div className="text-sm font-black text-emerald-400">{progress}% виконано</div>
-                    <div className="w-40 h-2 bg-zinc-950 rounded overflow-hidden mt-1">
+                    <div className="text-sm font-black text-[#00E676]">{progress}% виконано</div>
+                    <div className="w-40 h-2 bg-[#070B08] rounded overflow-hidden mt-1">
                       <div className="h-full bg-emerald-500" style={{ width: `${progress}%` }} />
                     </div>
                   </div>
@@ -101,15 +101,15 @@ export default function ClientPrograms() {
                   {cp.days?.map((day) => (
                     <div
                       key={day.day_number}
-                      className="bg-zinc-950 border border-zinc-800 rounded-lg p-4 space-y-2.5"
+                      className="bg-[#070B08] border border-emerald-950 rounded-lg p-4 space-y-2.5"
                     >
-                      <div className="text-xs font-bold uppercase text-emerald-400">
+                      <div className="text-xs font-bold uppercase text-[#00E676]">
                         День {day.day_number}
                       </div>
                       {day.exercises.map((ex) => (
                         <div
                           key={ex.id}
-                          className="flex items-center justify-between gap-2 text-xs border-b border-zinc-800/60 pb-2 last:border-0 last:pb-0"
+                          className="flex items-center justify-between gap-2 text-xs border-b border-emerald-950/60 pb-2 last:border-0 last:pb-0"
                         >
                           <div>
                             <div className="font-semibold text-white">{ex.name}</div>
@@ -129,7 +129,7 @@ export default function ClientPrograms() {
                                 weight_used_kg: '',
                               })
                             }
-                            className="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25 shrink-0"
+                            className="px-2.5 py-1 rounded bg-emerald-500/15 text-[#00E676] hover:bg-emerald-500/25 shrink-0"
                           >
                             Відмітити
                           </button>
@@ -140,13 +140,13 @@ export default function ClientPrograms() {
                 </div>
 
                 {logData?.logs?.length > 0 && (
-                  <div className="pt-3 border-t border-zinc-800">
+                  <div className="pt-3 border-t border-emerald-950">
                     <div className="text-xs uppercase text-zinc-400 mb-2">Останні підходи</div>
                     <div className="flex flex-wrap gap-2">
                       {logData.logs.slice(0, 6).map((l) => (
                         <span
                           key={l.id}
-                          className="text-xs px-3 py-1 rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-300"
+                          className="text-xs px-3 py-1 rounded-lg bg-[#070B08] border border-emerald-950 text-zinc-300"
                         >
                           {l.date}: {l.exercise_name} ({l.sets}×{l.reps}
                           {l.weight_used_kg ? `, ${l.weight_used_kg} кг` : ''})
@@ -165,7 +165,7 @@ export default function ClientPrograms() {
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
           <form
             onSubmit={submitWorkoutLog}
-            className="bg-zinc-900 border border-zinc-800 rounded-xl max-w-md w-full p-6 space-y-4"
+            className="bg-[#0C130E] border border-emerald-950 rounded-xl max-w-md w-full p-6 space-y-4"
           >
             <h3 className="text-lg font-bold">Результат: {logModal.exercise?.name}</h3>
             <div className="grid grid-cols-3 gap-2">
@@ -177,7 +177,7 @@ export default function ClientPrograms() {
                   min="1"
                   value={logModal.sets_done}
                   onChange={(e) => setLogModal({ ...logModal, sets_done: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+                  className="w-full bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -188,7 +188,7 @@ export default function ClientPrograms() {
                   min="1"
                   value={logModal.reps_done}
                   onChange={(e) => setLogModal({ ...logModal, reps_done: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+                  className="w-full bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -198,7 +198,7 @@ export default function ClientPrograms() {
                   step="0.5"
                   value={logModal.weight_used_kg}
                   onChange={(e) => setLogModal({ ...logModal, weight_used_kg: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+                  className="w-full bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
                 />
               </div>
             </div>

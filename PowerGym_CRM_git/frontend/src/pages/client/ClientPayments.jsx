@@ -46,8 +46,8 @@ export default function ClientPayments() {
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-emerald-400">
+          <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#00E676]">
               Квитанції та оплати
             </h3>
             {payments.length === 0 ? (
@@ -57,7 +57,7 @@ export default function ClientPayments() {
                 {payments.map((p) => (
                   <div
                     key={p.id}
-                    className="bg-zinc-950 border border-zinc-800 rounded-lg px-4 py-3 flex justify-between items-center text-xs"
+                    className="bg-[#070B08] border border-emerald-950 rounded-lg px-4 py-3 flex justify-between items-center text-xs"
                   >
                     <div>
                       <div className="font-mono text-white">{p.invoice}</div>
@@ -65,14 +65,14 @@ export default function ClientPayments() {
                         {p.date?.slice(0, 10)} · {p.method} · {p.status}
                       </div>
                     </div>
-                    <span className="text-sm font-black text-emerald-400">{p.amount} грн</span>
+                    <span className="text-sm font-black text-[#00E676]">{p.amount} грн</span>
                   </div>
                 ))}
               </div>
             )}
           </div>
 
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4">
+          <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4">
             <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300">
               Сповіщення
             </h3>
@@ -85,8 +85,8 @@ export default function ClientPayments() {
                     key={n.id}
                     className={`p-3.5 rounded-lg border text-xs flex justify-between items-start gap-3 ${
                       n.is_read
-                        ? 'bg-zinc-950/50 border-zinc-800 text-zinc-500'
-                        : 'bg-zinc-950 border-emerald-500/30 text-zinc-200'
+                        ? 'bg-[#070B08]/50 border-emerald-950 text-zinc-500'
+                        : 'bg-[#070B08] border-emerald-500/30 text-zinc-200'
                     }`}
                   >
                     <div>
@@ -96,7 +96,7 @@ export default function ClientPayments() {
                     {!n.is_read && (
                       <button
                         onClick={() => markRead(n.id)}
-                        className="text-emerald-400 hover:underline shrink-0"
+                        className="text-[#00E676] hover:underline shrink-0"
                       >
                         Прочитано
                       </button>

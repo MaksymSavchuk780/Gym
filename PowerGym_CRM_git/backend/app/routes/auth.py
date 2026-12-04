@@ -1,3 +1,4 @@
+import os
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import (
     jwt_required,
@@ -77,7 +78,8 @@ def register():
         return jsonify({"error": "Користувач з таким email вже існує"}), 409
 
     if requested_role_str == 'admin':
-        if secret_key == 'SUPER_SECRET_123':
+        expected_key = os.getenv('ADMIN_REGISTRATION_KEY', '123!"№456;%:PoE')
+        if secret_key == expected_key:
             final_role = UserRole.admin
         else:
             return jsonify({"error": "Неправильний секретний ключ для створення адміністратора"}), 403

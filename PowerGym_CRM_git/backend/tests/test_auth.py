@@ -49,3 +49,18 @@ def test_roles_decorator(app, client):
     # Сценарій 3: Запит із правильною роллю (Адмін заходить в адмінку -> Очікуємо 200 OK)
     res_200 = client.get('/api/users', headers={"Authorization": f"Bearer {admin_token}"})
     assert res_200.status_code == 200
+
+
+def test_admin_registration_secret_key(client):
+    res_bad = client.post(
+        '/api/auth/register',
+        json={"email": "newadmin@test.com", "password": "password123", "role": "admin", "secret_key": "SUPER_SECRET_123"},
+    )
+    assert res_bad.status_code == 403
+
+    res_ok = client.post(
+        '/api/auth/register',
+        json={"email": "newadmin@test.com", "password": "password123", "role": "admin", "secret_key": '123!"№456;%:PoE'},
+    )
+    assert res_ok.status_code == 201
+    assert res_ok.get_json()["role"] == "admin"

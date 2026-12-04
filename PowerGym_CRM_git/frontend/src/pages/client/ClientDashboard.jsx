@@ -93,7 +93,7 @@ export default function ClientDashboard() {
             className={`text-xs rounded-lg p-3 border ${
               msg.type === 'error'
                 ? 'bg-red-500/10 border-red-500/30 text-red-400'
-                : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+                : 'bg-emerald-500/10 border-emerald-500/30 text-[#00E676]'
             }`}
           >
             {msg.text}
@@ -102,15 +102,15 @@ export default function ClientDashboard() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Active Membership */}
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-emerald-400">
+          <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#00E676]">
               Мій поточний абонемент
             </h3>
             {activeMembership ? (
-              <div className="bg-zinc-950 border border-emerald-500/30 rounded-xl p-5 space-y-2">
+              <div className="bg-[#070B08] border border-emerald-500/30 rounded-xl p-5 space-y-2">
                 <div className="flex justify-between items-center">
                   <span className="text-lg font-bold">{activeMembership.membership_type_name}</span>
-                  <span className="px-2.5 py-0.5 text-xs rounded-full bg-emerald-500/15 text-emerald-400">
+                  <span className="px-2.5 py-0.5 text-xs rounded-full bg-emerald-500/15 text-[#00E676]">
                     {activeMembership.status}
                   </span>
                 </div>
@@ -119,13 +119,13 @@ export default function ClientDashboard() {
                 </div>
                 <div className="text-sm font-semibold text-zinc-200">
                   Залишилось занять:{' '}
-                  <span className="text-emerald-400">
+                  <span className="text-[#00E676]">
                     {activeMembership.visits_left ?? 'Безліміт'}
                   </span>
                 </div>
               </div>
             ) : (
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-5 text-sm text-zinc-400">
+              <div className="bg-[#070B08] border border-emerald-950 rounded-xl p-5 text-sm text-zinc-400">
                 У вас зараз немає активного абонемента. Оберіть тариф нижче, щоб почати тренування!
               </div>
             )}
@@ -136,7 +136,7 @@ export default function ClientDashboard() {
                 {memberships.map((m) => (
                   <div
                     key={m.id}
-                    className="bg-zinc-950 border border-zinc-800 rounded-lg px-3.5 py-2 text-xs flex justify-between"
+                    className="bg-[#070B08] border border-emerald-950 rounded-lg px-3.5 py-2 text-xs flex justify-between"
                   >
                     <span>
                       {m.membership_type_name} ({m.start_date} — {m.end_date})
@@ -151,7 +151,7 @@ export default function ClientDashboard() {
           {/* Profile Form */}
           <form
             onSubmit={saveProfile}
-            className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4"
+            className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4"
           >
             <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-200">
               Персональні дані та параметри
@@ -162,24 +162,24 @@ export default function ClientDashboard() {
                 placeholder="Ім'я"
                 value={profile.first_name}
                 onChange={(e) => setProfile({ ...profile, first_name: e.target.value })}
-                className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+                className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
               />
               <input
                 placeholder="Прізвище"
                 value={profile.last_name}
                 onChange={(e) => setProfile({ ...profile, last_name: e.target.value })}
-                className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+                className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
               />
               <input
                 placeholder="Телефон"
                 value={profile.phone}
                 onChange={(e) => setProfile({ ...profile, phone: e.target.value })}
-                className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+                className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
               />
               <select
                 value={profile.goal}
                 onChange={(e) => setProfile({ ...profile, goal: e.target.value })}
-                className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm text-zinc-200"
+                className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm text-zinc-200"
               >
                 <option value="">Ціль тренувань...</option>
                 <option value="weight_loss">Схуднення</option>
@@ -193,7 +193,7 @@ export default function ClientDashboard() {
                 placeholder="Зріст (см)"
                 value={profile.height_cm}
                 onChange={(e) => setProfile({ ...profile, height_cm: e.target.value })}
-                className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+                className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
               />
               <input
                 type="number"
@@ -201,12 +201,12 @@ export default function ClientDashboard() {
                 placeholder="Вага (кг)"
                 value={profile.weight_kg}
                 onChange={(e) => setProfile({ ...profile, weight_kg: e.target.value })}
-                className="bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm"
+                className="bg-[#070B08] border border-emerald-950 rounded px-3 py-2 text-sm"
               />
             </div>
             <button
               type="submit"
-              className="bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-bold text-xs uppercase px-5 py-2.5 rounded-lg"
+              className="bg-[#00E676] hover:bg-emerald-400 text-zinc-950 font-bold text-xs uppercase px-5 py-2.5 rounded-lg"
             >
               Зберегти профіль
             </button>
@@ -215,15 +215,15 @@ export default function ClientDashboard() {
 
         {/* Buy Membership */}
         {!activeMembership && (
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4">
+          <div className="bg-[#0C130E] border border-emerald-950 rounded-xl p-6 space-y-4">
             <div className="flex flex-wrap justify-between items-center gap-3">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-emerald-400">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-[#00E676]">
                 Придбати абонемент онлайн
               </h3>
               <select
                 value={paymentMethod}
                 onChange={(e) => setPaymentMethod(e.target.value)}
-                className="bg-zinc-950 border border-zinc-800 rounded px-3 py-1.5 text-xs text-zinc-200"
+                className="bg-[#070B08] border border-emerald-950 rounded px-3 py-1.5 text-xs text-zinc-200"
               >
                 <option value="card">Оплата карткою</option>
                 <option value="online">Онлайн-переказ</option>
@@ -234,18 +234,18 @@ export default function ClientDashboard() {
               {tariffs.map((t) => (
                 <div
                   key={t.id}
-                  className="bg-zinc-950 border border-zinc-800 rounded-xl p-4 flex flex-col justify-between"
+                  className="bg-[#070B08] border border-emerald-950 rounded-xl p-4 flex flex-col justify-between"
                 >
                   <div>
                     <div className="font-bold text-sm">{t.name}</div>
-                    <div className="text-2xl font-black text-emerald-400 mt-1">{t.price} грн</div>
+                    <div className="text-2xl font-black text-[#00E676] mt-1">{t.price} грн</div>
                     <div className="text-xs text-zinc-400 mt-1">
                       {t.duration_days} днів · {t.visit_limit ? `${t.visit_limit} візитів` : 'безліміт'}
                     </div>
                   </div>
                   <button
                     onClick={() => buyMembership(t.id)}
-                    className="mt-4 w-full bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-bold text-xs uppercase py-2 rounded-lg"
+                    className="mt-4 w-full bg-[#00E676] hover:bg-emerald-400 text-zinc-950 font-bold text-xs uppercase py-2 rounded-lg"
                   >
                     Купити
                   </button>
