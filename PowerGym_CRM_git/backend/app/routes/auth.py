@@ -1,9 +1,63 @@
 from flask import Blueprint, request, jsonify
-from flask_jwt_extended import jwt_required, get_jwt_identity, get_jwt, create_access_token, create_refresh_token
-from app.models.users import db, User, Client, Trainer, UserRole, UserStatus, TokenBlocklist
+from flask_jwt_extended import (
+    jwt_required,
+    get_jwt_identity,
+    get_jwt,
+    create_access_token,
+    create_refresh_token,
+)
+from app.models.users import (
+    db,
+    User,
+    Client,
+    Trainer,
+    UserRole,
+    UserStatus,
+    ClientGoal,
+    TokenBlocklist,
+)
 from app import bcrypt
 
 auth_bp = Blueprint('auth', __name__, url_prefix='/api/auth')
+
+
+def _serialize_user_profile(user):
+    """Build full /me user payload including client or trainer profile."""
+    res = {
+        "id": user.id,
+        "email": user.email,
+        "role": user.role.value,
+        "first_name": user.first_name,
+        "last_name": user.last_name,
+        "phone": user.phone,
+        "status": user.status.value,
+    }
+
+    if user.role == UserRole.client and user.client_profile:
+        cp = user.client_profile
+        res["client_id"] = cp.id
+        res["client_profile"] = {
+            "id": cp.id,
+            "height_cm": cp.height_cm,
+            "weight_kg": float(cp.weight_kg) if cp.weight_kg is not None else None,
+            "emergency_contact": cp.emergency_contact,
+            "health_notes": cp.health_notes,
+            "goal": cp.goal.value if cp.goal else None,
+        }
+    elif user.role == UserRole.trainer and user.trainer_profile:
+        tp = user.trainer_profile
+        res["trainer_id"] = tp.id
+        res["trainer_profile"] = {
+            "id": tp.id,
+            "specialization": tp.specialization,
+            "experience_years": tp.experience_years,
+            "hourly_rate": float(tp.hourly_rate) if tp.hourly_rate is not None else 0.0,
+            "bio": tp.bio,
+            "certificate_info": tp.certificate_info,
+        }
+
+    return res
+
 
 # ========================================================
 # BE-2: РЕЄСТРАЦІЯ КОРИСТУВАЧІВ (З ВАЛІДАЦІЄЮ РОЛЕЙ)
@@ -13,8 +67,8 @@ def register():
     data = request.get_json() or {}
     email = data.get('email')
     password = data.get('password')
-    requested_role_str = data.get('role', 'client')  # Отримуємо роль з фронту
-    secret_key = data.get('secret_key')  # Ключ для адміна
+    requested_role_str = data.get('role', 'client')
+    secret_key = data.get('secret_key')
 
     if not email or not password:
         return jsonify({"error": "Email та password обов'язкові"}), 400
@@ -22,7 +76,6 @@ def register():
     if User.query.filter_by(email=email).first():
         return jsonify({"error": "Користувач з таким email вже існує"}), 409
 
-    # 1. Визначаємо роль на основі даних з фронтенду
     if requested_role_str == 'admin':
         if secret_key == 'SUPER_SECRET_123':
             final_role = UserRole.admin
@@ -38,37 +91,37 @@ def register():
     try:
         password_hash = bcrypt.generate_password_hash(password).decode('utf-8')
 
-        # 2. Створюємо базового користувача з правильною рольовою моделлю
         new_user = User(
             email=email,
             password_hash=password_hash,
             role=final_role,
             first_name=data.get('first_name', ''),
             last_name=data.get('last_name', ''),
-            status=UserStatus.active
+            phone=data.get('phone'),
+            status=UserStatus.active,
         )
         db.session.add(new_user)
-        db.session.flush()  # Фіксуємо тимчасово в пам'яті, щоб отримати new_user.id
+        db.session.flush()
 
-        # 3. Створюємо дочірні профілі відповідно до логіки системи (1:1)
         if final_role == UserRole.client:
-            new_client = Client(user_id=new_user.id)
-            db.session.add(new_client)
+            db.session.add(Client(user_id=new_user.id))
         elif final_role == UserRole.trainer:
-            # Передаємо базові значення, щоб задовольнити суворі правила старої таблиці бази даних
-            new_trainer = Trainer(
-                user_id=new_user.id,
-                specialization="Загальна спеціалізація",
-                experience_years=0,
-                hourly_rate=0.00
+            db.session.add(
+                Trainer(
+                    user_id=new_user.id,
+                    specialization=data.get('specialization', 'Загальна спеціалізація'),
+                    experience_years=data.get('experience_years', 0),
+                    hourly_rate=data.get('hourly_rate', 0.00),
+                )
             )
-            db.session.add(new_trainer)
 
         db.session.commit()
         return jsonify({"message": "Реєстрація успішна", "role": final_role.value}), 201
     except Exception as e:
         db.session.rollback()
         return jsonify({"error": f"Помилка сервера при реєстрації: {str(e)}"}), 500
+
+
 # ========================================================
 # BE-2: ЛОГІН ЧЕРЕЗ JWT
 # ========================================================
@@ -77,6 +130,9 @@ def login():
     data = request.get_json() or {}
     email = data.get('email')
     password = data.get('password')
+
+    if not email or not password:
+        return jsonify({"error": "Email та пароль обов'язкові"}), 400
 
     user = User.query.filter_by(email=email).first()
 
@@ -96,9 +152,14 @@ def login():
         "user": {
             "id": user.id,
             "email": user.email,
-            "role": user.role.value
-        }
+            "role": user.role.value,
+            "first_name": user.first_name,
+            "last_name": user.last_name,
+            "client_id": user.client_profile.id if user.client_profile else None,
+            "trainer_id": user.trainer_profile.id if user.trainer_profile else None,
+        },
     }), 200
+
 
 # ========================================================
 # BE-3: REFRESH ТОКЕНА
@@ -107,14 +168,15 @@ def login():
 @jwt_required(refresh=True)
 def refresh():
     user_id = get_jwt_identity()
-    user = User.query.get(int(user_id))
-    
+    user = db.session.get(User, int(user_id))
+
     if not user or user.status != UserStatus.active:
         return jsonify({"error": "Обліковий запис неактивний"}), 401
 
     additional_claims = {"role": user.role.value, "user_id": user.id}
     new_access_token = create_access_token(identity=str(user.id), additional_claims=additional_claims)
     return jsonify({"access_token": new_access_token}), 200
+
 
 # ========================================================
 # BE-3: LOGOUT (ІНВАЛІДАЦІЯ)
@@ -127,44 +189,52 @@ def logout():
     db.session.commit()
     return jsonify({"message": "Успішний вихід із системи"}), 200
 
+
 # ========================================================
 # BE-3: /me (ПРОФІЛЬ КОРИСТУВАЧА)
 # ========================================================
-@auth_bp.route('/me', methods=['GET'])
+@auth_bp.route('/me', methods=['GET', 'PUT'])
 @jwt_required()
 def me():
     user_id = get_jwt_identity()
-    user = User.query.get(int(user_id))
-    
+    user = db.session.get(User, int(user_id))
+
     if not user:
         return jsonify({"error": "Користувача не знайдено"}), 404
 
-    res = {
-        "id": user.id,
-        "email": user.email,
-        "role": user.role.value,
-        "first_name": user.first_name,
-        "last_name": user.last_name,
-        "phone": user.phone,
-        "status": user.status.value
-    }
+    if request.method == 'GET':
+        return jsonify(_serialize_user_profile(user)), 200
 
-    if user.role == UserRole.client and user.client_profile:
-        res["client_profile"] = {
-            "height_cm": user.client_profile.height_cm,
-            "weight_kg": float(user.client_profile.weight_kg) if user.client_profile.weight_kg else None,
-            "health_notes": user.client_profile.health_notes,
-            "goal": user.client_profile.goal.value if user.client_profile.goal else None
-        }
-    elif user.role == UserRole.trainer and user.trainer_profile:
-        res["trainer_profile"] = {
-            "specialization": user.trainer_profile.specialization,
-            "experience_years": user.trainer_profile.experience_years,
-            "hourly_rate": float(user.trainer_profile.hourly_rate),
-            "bio": user.trainer_profile.bio
-        }
+    data = request.get_json() or {}
+    for field in ('first_name', 'last_name', 'phone'):
+        if field in data:
+            setattr(user, field, data[field])
 
-    return jsonify(res), 200
+    if user.role == UserRole.client:
+        cp = user.client_profile or Client(user_id=user.id)
+        if not user.client_profile:
+            db.session.add(cp)
+        for field in ('height_cm', 'weight_kg', 'emergency_contact', 'health_notes'):
+            if field in data:
+                setattr(cp, field, data[field] if data[field] != '' else None)
+        if 'goal' in data:
+            goal_val = data['goal']
+            if not goal_val:
+                cp.goal = None
+            elif goal_val in [g.value for g in ClientGoal]:
+                cp.goal = ClientGoal[goal_val]
+            else:
+                return jsonify({"error": "Некоректна фітнес-ціль"}), 400
+
+    if user.role == UserRole.trainer and user.trainer_profile:
+        tp = user.trainer_profile
+        for field in ('specialization', 'experience_years', 'bio', 'hourly_rate', 'certificate_info'):
+            if field in data:
+                setattr(tp, field, data[field])
+
+    db.session.commit()
+    return jsonify(_serialize_user_profile(user)), 200
+
 
 # ========================================================
 # BE-3: ЗМІНА ПАРОЛЯ (PUT)
@@ -173,8 +243,8 @@ def me():
 @jwt_required()
 def change_password():
     user_id = get_jwt_identity()
-    user = User.query.get(int(user_id))
-    
+    user = db.session.get(User, int(user_id))
+
     data = request.get_json() or {}
     old_password = data.get('old_password')
     new_password = data.get('new_password')

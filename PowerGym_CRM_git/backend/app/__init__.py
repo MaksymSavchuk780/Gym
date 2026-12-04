@@ -1,3 +1,4 @@
+import os
 from flask import Flask, jsonify
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
@@ -10,13 +11,22 @@ migrate = Migrate()
 jwt = JWTManager()
 bcrypt = Bcrypt()
 
-def create_app():
+def create_app(test_config=None):
     """Фабрика створення додатку Flask за стандартами розробки"""
     flask_app = Flask(__name__)
     flask_app.config.from_object(Config)
+    if test_config:
+        flask_app.config.update(test_config)
 
     # Дозволяємо CORS для нашого React-фронтенду
-    CORS(flask_app, resources={r"/api/*": {"origins": "http://localhost:5173"}})
+    cors_origins = [
+        origin.strip()
+        for origin in os.getenv(
+            "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+        ).split(",")
+        if origin.strip()
+    ]
+    CORS(flask_app, resources={r"/api/*": {"origins": cors_origins}})
 
     # Ініціалізуємо компоненти
     db.init_app(flask_app)

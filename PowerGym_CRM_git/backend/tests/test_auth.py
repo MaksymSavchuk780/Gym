@@ -9,19 +9,14 @@ from flask_jwt_extended import create_access_token
 
 @pytest.fixture
 def app():
-    # Створюємо додаток
-    app = create_app()
-    
-    # Жорстко перевизначаємо налаштування суворо на ізольовану SQLite в пам'яті
-    app.config.update({
+    # Створюємо додаток із ізольованою SQLite в пам'яті до ініціалізації db
+    app = create_app({
         "TESTING": True,
         "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
-        "JWT_SECRET_KEY": "test-secret-key"
+        "JWT_SECRET_KEY": "test-secret-key-for-unit-tests-32b",
     })
 
-    # Переініціалізуємо двигун бази даних під SQLite для тестів
     with app.app_context():
-        db.get_engine().dispose()
         db.create_all()
         yield app
         db.session.remove()

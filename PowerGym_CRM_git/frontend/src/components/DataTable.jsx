@@ -1,11 +1,15 @@
 import React, { useState, useEffect } from 'react';
 
-export default function DataTable({ columns, fetchFn, searchPlaceholder = "Пошук..." }) {
+export default function DataTable({
+  columns,
+  fetchFn,
+  searchPlaceholder = 'Пошук...',
+  refreshKey = 0,
+}) {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  
-  // Стейт для пагінації, сортування та пошуку
+
   const [page, setPage] = useState(1);
   const [perPage] = useState(10);
   const [search, setSearch] = useState('');
@@ -13,7 +17,6 @@ export default function DataTable({ columns, fetchFn, searchPlaceholder = "По�
   const [sortOrder, setSortOrder] = useState('asc');
   const [totalPages, setTotalPages] = useState(1);
 
-  // Функція завантаження даних із врахуванням фільтрів
   const loadData = async () => {
     setLoading(true);
     setError('');
@@ -23,14 +26,13 @@ export default function DataTable({ columns, fetchFn, searchPlaceholder = "По�
         per_page: perPage,
         search,
         sort_by: sortBy,
-        sort_order: sortOrder
+        sort_order: sortOrder,
       };
       const response = await fetchFn(params);
-      
-      // Очікуємо від API або масив, або об'єкт з пагінацією { items, total_pages }
+
       if (response.data && response.data.items) {
         setData(response.data.items);
-        setTotalPages(response.data.total_pages || 1);
+        setTotalPages(response.data.total_pages || response.data.pages || 1);
       } else if (Array.isArray(response.data)) {
         setData(response.data);
         setTotalPages(1);
@@ -44,10 +46,9 @@ export default function DataTable({ columns, fetchFn, searchPlaceholder = "По�
     }
   };
 
-  // Перезавантажуємо дані при зміні сторінки, сортування або пошуку
   useEffect(() => {
     loadData();
-  }, [page, search, sortBy, sortOrder]);
+  }, [page, search, sortBy, sortOrder, refreshKey]);
 
   const handleSort = (field) => {
     if (sortBy === field) {
@@ -61,12 +62,14 @@ export default function DataTable({ columns, fetchFn, searchPlaceholder = "По�
 
   return (
     <div className="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-6 shadow-xl text-white">
-      {/* Панель пошуку */}
       <div className="mb-4">
         <input
           type="text"
           value={search}
-          onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setPage(1);
+          }}
           placeholder={searchPlaceholder}
           className="w-full max-w-xs bg-zinc-950 border border-zinc-800 rounded px-4 py-2 text-sm focus:outline-none focus:border-emerald-500 transition-colors"
         />
@@ -78,7 +81,6 @@ export default function DataTable({ columns, fetchFn, searchPlaceholder = "По�
         </div>
       )}
 
-      {/* Таблиця */}
       <div className="overflow-x-auto rounded border border-zinc-800">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
@@ -87,7 +89,7 @@ export default function DataTable({ columns, fetchFn, searchPlaceholder = "По�
                 <th
                   key={col.accessor}
                   onClick={() => col.sortable && handleSort(col.accessor)}
-                  className={`px-6 py-4 ${col.sortable ? 'cursor-pointer hover:text-white select-none' : ''}`}
+                  className={`px-5 py-3.5 ${col.sortable ? 'cursor-pointer hover:text-white select-none' : ''}`}
                 >
                   <div className="flex items-center gap-1">
                     {col.header}
@@ -114,9 +116,12 @@ export default function DataTable({ columns, fetchFn, searchPlaceholder = "По�
               </tr>
             ) : (
               data.map((row, index) => (
-                <tr key={row.id || index} className="border-b border-zinc-800 hover:bg-zinc-800/30 transition-colors">
+                <tr
+                  key={row.id || index}
+                  className="border-b border-zinc-800 hover:bg-zinc-800/30 transition-colors"
+                >
                   {columns.map((col) => (
-                    <td key={col.accessor} className="px-6 py-4 text-zinc-300">
+                    <td key={col.accessor} className="px-5 py-3.5 text-zinc-300">
                       {col.cell ? col.cell(row) : row[col.accessor]}
                     </td>
                   ))}
@@ -127,10 +132,11 @@ export default function DataTable({ columns, fetchFn, searchPlaceholder = "По�
         </table>
       </div>
 
-      {/* Пагінація */}
       {totalPages > 1 && (
         <div className="flex justify-between items-center mt-4 text-xs text-zinc-400">
-          <div>Сторінка {page} з {totalPages}</div>
+          <div>
+            Сторінка {page} з {totalPages}
+          </div>
           <div className="flex gap-2">
             <button
               disabled={page === 1 || loading}

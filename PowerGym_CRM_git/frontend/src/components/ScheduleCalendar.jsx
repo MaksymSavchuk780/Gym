@@ -1,11 +1,18 @@
 import React from 'react';
 
-const DAYS_OF_WEEK = ['Понеділок', 'Вівторок', 'Середа', 'Четвер', "П'ятниця", "Субота", "Неділя"];
+const DAYS_OF_WEEK = [
+  'Понеділок',
+  'Вівторок',
+  'Середа',
+  'Четвер',
+  "П'ятниця",
+  'Субота',
+  'Неділя',
+];
 
 export default function ScheduleCalendar({ events = [], onEventClick }) {
-  // Групуємо події розкладу по днях тижня для відображення у сітці
   const getEventsByDay = (dayName) => {
-    return events.filter(event => event.day_of_week === dayName);
+    return events.filter((event) => event.day_of_week === dayName);
   };
 
   return (
@@ -16,21 +23,21 @@ export default function ScheduleCalendar({ events = [], onEventClick }) {
         </h4>
       </div>
 
-      {/* 7-колонкова адаптивна сітка Tailwind */}
-      <div className="grid grid-cols-1 md:grid-cols-7 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-3">
         {DAYS_OF_WEEK.map((day) => {
           const dayEvents = getEventsByDay(day);
-          
+
           return (
-            <div key={day} className="bg-zinc-950 border border-zinc-800/80 rounded-lg p-3 min-h-[300px] flex flex-col">
-              {/* Заголовок дня */}
+            <div
+              key={day}
+              className="bg-zinc-950 border border-zinc-800/80 rounded-lg p-3 min-h-[260px] flex flex-col"
+            >
               <div className="text-center border-b border-zinc-800 pb-2 mb-3">
                 <span className="text-xs font-bold text-emerald-400 uppercase tracking-wide">
                   {day}
                 </span>
               </div>
 
-              {/* Список занять на цей день */}
               <div className="space-y-2 flex-1 overflow-y-auto">
                 {dayEvents.length === 0 ? (
                   <div className="text-[11px] text-zinc-600 text-center pt-8">
@@ -41,20 +48,39 @@ export default function ScheduleCalendar({ events = [], onEventClick }) {
                     <div
                       key={event.id}
                       onClick={() => onEventClick && onEventClick(event)}
-                      className="bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-2.5 rounded text-left cursor-pointer transition-all"
+                      className={`bg-zinc-900 border p-2.5 rounded text-left transition-all ${
+                        onEventClick ? 'cursor-pointer hover:border-emerald-500/60' : ''
+                      } ${
+                        event.status === 'cancelled'
+                          ? 'border-red-900/50 opacity-60'
+                          : 'border-zinc-800'
+                      }`}
                     >
-                      <div className="text-xs font-bold text-zinc-200 line-clamp-1">
+                      <div className="text-xs font-bold text-zinc-100 line-clamp-1">
                         {event.title || event.activity_name}
                       </div>
-                      <div className="text-[10px] text-zinc-400 mt-1 flex justify-between">
-                        <span>🕒 {event.start_time}</span>
-                        <span className="text-emerald-500 font-medium">
-                          {event.available_slots || 0} місць
+                      <div className="text-[10px] text-zinc-400 mt-1 flex justify-between gap-1">
+                        <span>
+                          {event.start_time}
+                          {event.end_time ? `–${event.end_time}` : ''}
+                        </span>
+                        <span className="text-emerald-400 font-medium">
+                          {event.available_slots ?? 0} місць
                         </span>
                       </div>
                       {event.trainer_name && (
-                        <div className="text-[10px] text-zinc-500 mt-0.5 truncate">
-                          👤 {event.trainer_name}
+                        <div className="text-[10px] text-zinc-400 mt-1 truncate">
+                          Тренер: {event.trainer_name}
+                        </div>
+                      )}
+                      {event.room_name && (
+                        <div className="text-[10px] text-zinc-500 truncate">
+                          {event.room_name}
+                        </div>
+                      )}
+                      {event.date && (
+                        <div className="text-[10px] text-zinc-600 mt-0.5">
+                          {event.date}
                         </div>
                       )}
                     </div>
